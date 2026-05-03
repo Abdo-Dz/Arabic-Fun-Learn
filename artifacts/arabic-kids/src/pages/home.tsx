@@ -1,26 +1,42 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Star, Flame, BookOpen, Trophy, CreditCard, List, Hash, Palette, MessageCircle, BookMarked, CalendarDays } from "lucide-react";
+import {
+  Star, Flame, BookOpen, Trophy, CreditCard, List, Hash,
+  Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
+  ArrowLeftRight, AlignLeft,
+} from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
 import { ProgressBar } from "@/components/ProgressBar";
 import { LessonTypeIcon } from "@/components/LessonTypeIcon";
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
-};
-
-const TOOLS = [
-  { href: "/alphabet", label: "Alphabet", sub: "All 28 letters", icon: List, gradient: "from-violet-500 to-purple-600" },
-  { href: "/flashcards", label: "Flashcards", sub: "Flip & study", icon: CreditCard, gradient: "from-orange-400 to-rose-500" },
-  { href: "/words", label: "Words", sub: "6 categories", icon: BookMarked, gradient: "from-emerald-400 to-teal-600" },
-  { href: "/numbers", label: "Numbers", sub: "١ to ١٠", icon: Hash, gradient: "from-teal-500 to-cyan-500" },
-  { href: "/colors", label: "Colors", sub: "10 colors", icon: Palette, gradient: "from-pink-400 to-fuchsia-500" },
-  { href: "/phrases", label: "Phrases", sub: "Greetings & more", icon: MessageCircle, gradient: "from-amber-400 to-orange-500" },
-  { href: "/days", label: "Days & Time", sub: "Days & months", icon: CalendarDays, gradient: "from-blue-400 to-indigo-500" },
-  { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-yellow-400 to-amber-500" },
+const TOOL_SECTIONS = [
+  {
+    heading: "Letters & Reading",
+    tools: [
+      { href: "/alphabet", label: "Alphabet", sub: "All 28 letters", icon: List, gradient: "from-violet-500 to-purple-600" },
+      { href: "/flashcards", label: "Flashcards", sub: "Flip & study", icon: CreditCard, gradient: "from-orange-400 to-rose-500" },
+      { href: "/sentences", label: "Sentences", sub: "Word by word", icon: AlignLeft, gradient: "from-sky-500 to-blue-600" },
+    ],
+  },
+  {
+    heading: "Vocabulary",
+    tools: [
+      { href: "/words", label: "Words", sub: "6 categories", icon: BookMarked, gradient: "from-emerald-400 to-teal-600" },
+      { href: "/numbers", label: "Numbers", sub: "١ to ١٠", icon: Hash, gradient: "from-teal-500 to-cyan-500" },
+      { href: "/colors", label: "Colors", sub: "10 colors", icon: Palette, gradient: "from-pink-400 to-fuchsia-500" },
+      { href: "/shapes", label: "Shapes", sub: "9 shapes", icon: Shapes, gradient: "from-indigo-400 to-violet-500" },
+      { href: "/opposites", label: "Opposites", sub: "12 word pairs", icon: ArrowLeftRight, gradient: "from-rose-400 to-pink-500" },
+    ],
+  },
+  {
+    heading: "Language & Culture",
+    tools: [
+      { href: "/phrases", label: "Phrases", sub: "Greetings & more", icon: MessageCircle, gradient: "from-amber-400 to-orange-500" },
+      { href: "/days", label: "Days & Time", sub: "Days & months", icon: CalendarDays, gradient: "from-blue-400 to-indigo-500" },
+      { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-yellow-400 to-amber-500" },
+    ],
+  },
 ];
 
 export default function Home() {
@@ -88,34 +104,40 @@ export default function Home() {
           />
         </motion.div>
 
-        {/* Learning Tools grid */}
-        <h2 className="text-xl font-extrabold text-foreground mb-3">Learning Tools</h2>
-        <div className="grid grid-cols-4 gap-2.5 mb-7">
-          {TOOLS.map((t, i) => {
-            const Icon = t.icon;
-            return (
-              <Link key={t.href} href={t.href}>
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  whileTap={{ scale: 0.93 }}
-                  className={`bg-gradient-to-br ${t.gradient} rounded-2xl p-2.5 flex flex-col items-center gap-1.5 cursor-pointer shadow-sm`}
-                >
-                  <div className="bg-white/20 rounded-xl p-1.5">
-                    <Icon size={18} className="text-white" />
-                  </div>
-                  <p className="font-extrabold text-white text-xs text-center leading-tight">{t.label}</p>
-                  <p className="text-white/70 text-[10px] text-center leading-tight hidden sm:block">{t.sub}</p>
-                </motion.div>
-              </Link>
-            );
-          })}
-        </div>
+        {/* Tool sections */}
+        {TOOL_SECTIONS.map((section, si) => (
+          <div key={section.heading} className="mb-6">
+            <h2 className="text-base font-extrabold text-foreground mb-3 flex items-center gap-2">
+              {section.heading}
+            </h2>
+            <div className="grid grid-cols-4 gap-2.5">
+              {section.tools.map((t, i) => {
+                const Icon = t.icon;
+                return (
+                  <Link key={t.href} href={t.href}>
+                    <motion.div
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: (si * 5 + i) * 0.04 }}
+                      whileTap={{ scale: 0.93 }}
+                      className={`bg-gradient-to-br ${t.gradient} rounded-2xl p-2.5 flex flex-col items-center gap-1.5 cursor-pointer shadow-sm`}
+                    >
+                      <div className="bg-white/20 rounded-xl p-1.5">
+                        <Icon size={18} className="text-white" />
+                      </div>
+                      <p className="font-extrabold text-white text-xs text-center leading-tight">{t.label}</p>
+                      <p className="text-white/70 text-[10px] text-center leading-tight hidden sm:block">{t.sub}</p>
+                    </motion.div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
 
         {/* Lessons section */}
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-extrabold text-foreground">Lessons</h2>
+          <h2 className="text-base font-extrabold text-foreground">Lessons</h2>
           <Link href="/lessons">
             <span className="text-sm text-primary font-bold">See all</span>
           </Link>
@@ -128,9 +150,17 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <motion.div
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+            initial="hidden"
+            animate="show"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
             {(lessons ?? []).slice(0, 6).map((lesson) => (
-              <motion.div key={lesson.id} variants={item}>
+              <motion.div
+                key={lesson.id}
+                variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } } }}
+              >
                 <Link href={`/lessons/${lesson.id}`}>
                   <div
                     className={`rounded-2xl border-2 bg-card p-4 flex flex-col gap-2 cursor-pointer transition-all active:scale-95 hover:shadow-md ${
@@ -164,7 +194,7 @@ export default function Home() {
             <BookOpen size={24} className="text-primary" />
             <div>
               <p className="font-bold text-foreground text-sm">View All {totalLessons} Lessons</p>
-              <p className="text-xs text-muted-foreground">Alphabet lessons + matching, quiz, listening & tracing</p>
+              <p className="text-xs text-muted-foreground">Alphabet + matching, quiz, listening & tracing games</p>
             </div>
           </div>
         </Link>

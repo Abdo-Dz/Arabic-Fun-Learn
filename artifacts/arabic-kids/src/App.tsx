@@ -13,6 +13,9 @@ import Colors from "@/pages/colors";
 import Phrases from "@/pages/phrases";
 import Words from "@/pages/words";
 import Days from "@/pages/days";
+import Shapes from "@/pages/shapes";
+import Opposites from "@/pages/opposites";
+import Sentences from "@/pages/sentences";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -37,6 +40,9 @@ function Router() {
       <Route path="/phrases" component={Phrases} />
       <Route path="/words" component={Words} />
       <Route path="/days" component={Days} />
+      <Route path="/shapes" component={Shapes} />
+      <Route path="/opposites" component={Opposites} />
+      <Route path="/sentences" component={Sentences} />
       <Route component={NotFound} />
     </Switch>
   );
