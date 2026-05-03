@@ -6,6 +6,8 @@ import Home from "@/pages/home";
 import Lessons from "@/pages/lessons";
 import LessonPlayer from "@/pages/lesson-player";
 import Stats from "@/pages/stats";
+import AlphabetReference from "@/pages/alphabet-reference";
+import Flashcards from "@/pages/flashcards";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -26,6 +28,8 @@ function Router() {
         {(params) => <LessonPlayer lessonId={params.lessonId} />}
       </Route>
       <Route path="/stats" component={Stats} />
+      <Route path="/alphabet" component={AlphabetReference} />
+      <Route path="/flashcards" component={Flashcards} />
       <Route component={NotFound} />
     </Switch>
   );

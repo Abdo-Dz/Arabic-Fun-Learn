@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Star, Flame, BookOpen, Trophy } from "lucide-react";
+import { Star, Flame, BookOpen, Trophy, CreditCard, List } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -52,7 +52,7 @@ export default function Home() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mt-6 mb-8 bg-gradient-to-br from-primary/90 to-teal-600 rounded-3xl p-6 text-white shadow-lg"
+          className="mt-6 mb-6 bg-gradient-to-br from-primary/90 to-teal-600 rounded-3xl p-6 text-white shadow-lg"
         >
           <p className="text-sm font-semibold opacity-80 mb-1">Welcome back!</p>
           <h1 className="text-3xl font-extrabold mb-3">Learn Arabic Today</h1>
@@ -79,6 +79,44 @@ export default function Home() {
             color="bg-white/80"
           />
         </motion.div>
+
+        {/* Quick-access tools */}
+        <div className="grid grid-cols-2 gap-3 mb-6">
+          <Link href="/alphabet" data-testid="link-alphabet-ref">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              whileTap={{ scale: 0.97 }}
+              className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl p-4 flex items-center gap-3 cursor-pointer shadow-sm"
+            >
+              <div className="bg-white/20 rounded-xl p-2">
+                <List size={22} className="text-white" />
+              </div>
+              <div>
+                <p className="font-extrabold text-white text-sm">Alphabet</p>
+                <p className="text-xs text-white/80">All 28 letters</p>
+              </div>
+            </motion.div>
+          </Link>
+          <Link href="/flashcards" data-testid="link-flashcards">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+              whileTap={{ scale: 0.97 }}
+              className="bg-gradient-to-br from-orange-400 to-rose-500 rounded-2xl p-4 flex items-center gap-3 cursor-pointer shadow-sm"
+            >
+              <div className="bg-white/20 rounded-xl p-2">
+                <CreditCard size={22} className="text-white" />
+              </div>
+              <div>
+                <p className="font-extrabold text-white text-sm">Flashcards</p>
+                <p className="text-xs text-white/80">Flip & study</p>
+              </div>
+            </motion.div>
+          </Link>
+        </div>
 
         {/* Lessons section */}
         <div className="flex items-center justify-between mb-4">
@@ -117,9 +155,6 @@ export default function Home() {
                       {lesson.completed && (
                         <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Done</span>
                       )}
-                      {lesson.locked && (
-                        <span className="text-xs font-bold text-gray-400">Locked</span>
-                      )}
                     </div>
                   </div>
                 </Link>
@@ -128,8 +163,8 @@ export default function Home() {
           </motion.div>
         )}
 
-        {/* Quick links */}
-        <div className="grid grid-cols-2 gap-3 mt-8">
+        {/* Bottom navigation grid */}
+        <div className="grid grid-cols-2 gap-3 mt-6">
           <Link href="/lessons" data-testid="link-all-lessons-2">
             <div className="bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:bg-primary/20 transition-colors">
               <BookOpen size={24} className="text-primary" />

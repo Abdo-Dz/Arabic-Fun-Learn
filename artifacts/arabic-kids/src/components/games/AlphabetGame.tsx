@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, ChevronRight, ChevronLeft } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
+import { WORD_ILLUSTRATIONS } from "@/components/illustrations";
 
 interface ArabicLetter {
   letter: string;
@@ -23,6 +24,7 @@ export function AlphabetGame({ letters, onComplete }: AlphabetGameProps) {
   const [direction, setDirection] = useState(1);
 
   const letter = letters[index];
+  const Illustration = WORD_ILLUSTRATIONS[letter.exampleWord];
 
   const handleSpeak = () => {
     speakArabic(letter.nameAr);
@@ -67,7 +69,7 @@ export function AlphabetGame({ letters, onComplete }: AlphabetGameProps) {
           className="w-full flex flex-col items-center gap-4"
         >
           {/* Main letter display */}
-          <div className="bg-gradient-to-br from-primary/10 to-teal-100 rounded-3xl border-2 border-primary/20 w-full max-w-xs p-8 flex flex-col items-center gap-3">
+          <div className="bg-gradient-to-br from-primary/10 to-teal-100 rounded-3xl border-2 border-primary/20 w-full max-w-xs p-6 flex flex-col items-center gap-3">
             <p className="font-arabic text-8xl font-bold text-primary" dir="rtl" style={{ lineHeight: 1.2 }}>
               {letter.letter}
             </p>
@@ -87,11 +89,23 @@ export function AlphabetGame({ letters, onComplete }: AlphabetGameProps) {
             Hear it
           </button>
 
-          {/* Example word */}
-          <div className="bg-card border border-border rounded-2xl p-4 w-full max-w-xs text-center">
-            <p className="text-xs text-muted-foreground font-semibold mb-1">Example word</p>
-            <p className="font-arabic text-3xl font-bold text-accent" dir="rtl">{letter.exampleWordAr}</p>
-            <p className="text-sm font-semibold text-foreground mt-1">{letter.exampleWord}</p>
+          {/* Example word with illustration */}
+          <div className="bg-card border border-border rounded-3xl p-5 w-full max-w-xs">
+            <p className="text-xs text-muted-foreground font-semibold mb-3 text-center">Example word</p>
+            <div className="flex items-center gap-4">
+              {/* SVG Illustration */}
+              <div className="shrink-0 bg-muted/40 rounded-2xl p-2 flex items-center justify-center w-20 h-20">
+                {Illustration ? (
+                  <Illustration size={68} />
+                ) : (
+                  <span className="font-arabic text-4xl text-accent" dir="rtl">{letter.exampleWordAr[0]}</span>
+                )}
+              </div>
+              <div className="flex-1 text-right" dir="rtl">
+                <p className="font-arabic text-3xl font-bold text-accent">{letter.exampleWordAr}</p>
+                <p className="text-sm font-semibold text-foreground mt-1" dir="ltr">{letter.exampleWord}</p>
+              </div>
+            </div>
           </div>
 
           {/* Letter forms */}
@@ -104,7 +118,7 @@ export function AlphabetGame({ letters, onComplete }: AlphabetGameProps) {
                 { label: "Medial", value: letter.forms.medial },
                 { label: "Final", value: letter.forms.final },
               ].map(({ label, value }) => (
-                <div key={label} className="flex flex-col items-center gap-1">
+                <div key={label} className="flex flex-col items-center gap-1 bg-muted/30 rounded-xl py-2">
                   <span className="font-arabic text-2xl text-foreground" dir="rtl">{value}</span>
                   <span className="text-xs text-muted-foreground">{label}</span>
                 </div>
