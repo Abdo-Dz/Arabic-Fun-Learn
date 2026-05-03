@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Arabic Kids Learning App API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: progress
+    description: Player progress and gamification
+  - name: lessons
+    description: Lesson content
 paths:
   /healthz:
     get:
@@ -24,6 +27,111 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: Get overall player progress
+      responses:
+        "200":
+          description: Player progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Progress"
+
+  /progress/lesson/{lessonId}:
+    get:
+      operationId: getLessonProgress
+      tags: [progress]
+      summary: Get progress for a specific lesson
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lesson progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonProgress"
+    post:
+      operationId: saveLessonProgress
+      tags: [progress]
+      summary: Save progress for a specific lesson
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveLessonProgressBody"
+      responses:
+        "200":
+          description: Saved progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonProgress"
+
+  /progress/stats:
+    get:
+      operationId: getStats
+      tags: [progress]
+      summary: Get aggregated stats (total stars, streak, badges earned)
+      responses:
+        "200":
+          description: Player stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
+  /lessons:
+    get:
+      operationId: getLessons
+      tags: [lessons]
+      summary: Get all lessons with completion status
+      responses:
+        "200":
+          description: List of lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lesson"
+
+  /lessons/{lessonId}:
+    get:
+      operationId: getLesson
+      tags: [lessons]
+      summary: Get a single lesson by ID
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lesson detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lesson"
+        "404":
+          description: Not found
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +142,190 @@ components:
       required:
         - status
 
+    Progress:
+      type: object
+      properties:
+        totalStars:
+          type: integer
+        totalLessonsCompleted:
+          type: integer
+        currentStreak:
+          type: integer
+        badges:
+          type: array
+          items:
+            type: string
+        lastPlayedAt:
+          type: ["string", "null"]
+      required:
+        - totalStars
+        - totalLessonsCompleted
+        - currentStreak
+        - badges
+        - lastPlayedAt
+
+    LessonProgress:
+      type: object
+      properties:
+        lessonId:
+          type: string
+        starsEarned:
+          type: integer
+        completed:
+          type: boolean
+        attempts:
+          type: integer
+        bestScore:
+          type: integer
+        completedAt:
+          type: ["string", "null"]
+      required:
+        - lessonId
+        - starsEarned
+        - completed
+        - attempts
+        - bestScore
+        - completedAt
+
+    SaveLessonProgressBody:
+      type: object
+      properties:
+        starsEarned:
+          type: integer
+        score:
+          type: integer
+        completed:
+          type: boolean
+      required:
+        - starsEarned
+        - score
+        - completed
+
+    Stats:
+      type: object
+      properties:
+        totalStars:
+          type: integer
+        currentStreak:
+          type: integer
+        longestStreak:
+          type: integer
+        totalLessonsCompleted:
+          type: integer
+        totalLessons:
+          type: integer
+        badges:
+          type: array
+          items:
+            type: string
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityEntry"
+      required:
+        - totalStars
+        - currentStreak
+        - longestStreak
+        - totalLessonsCompleted
+        - totalLessons
+        - badges
+        - recentActivity
+
+    ActivityEntry:
+      type: object
+      properties:
+        lessonId:
+          type: string
+        lessonTitle:
+          type: string
+        starsEarned:
+          type: integer
+        completedAt:
+          type: string
+      required:
+        - lessonId
+        - lessonTitle
+        - starsEarned
+        - completedAt
+
+    Lesson:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        titleAr:
+          type: string
+        type:
+          type: string
+          enum: [alphabet, matching, listening, tracing, quiz]
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        letters:
+          type: array
+          items:
+            $ref: "#/components/schemas/ArabicLetter"
+        starsEarned:
+          type: integer
+        completed:
+          type: boolean
+        locked:
+          type: boolean
+        order:
+          type: integer
+      required:
+        - id
+        - title
+        - titleAr
+        - type
+        - difficulty
+        - letters
+        - starsEarned
+        - completed
+        - locked
+        - order
+
+    ArabicLetter:
+      type: object
+      properties:
+        letter:
+          type: string
+        name:
+          type: string
+        nameAr:
+          type: string
+        transliteration:
+          type: string
+        exampleWord:
+          type: string
+        exampleWordAr:
+          type: string
+        forms:
+          $ref: "#/components/schemas/LetterForms"
+      required:
+        - letter
+        - name
+        - nameAr
+        - transliteration
+        - exampleWord
+        - exampleWordAr
+        - forms
+
+    LetterForms:
+      type: object
+      properties:
+        isolated:
+          type: string
+        initial:
+          type: string
+        medial:
+          type: string
+        final:
+          type: string
+      required:
+        - isolated
+        - initial
+        - medial
+        - final

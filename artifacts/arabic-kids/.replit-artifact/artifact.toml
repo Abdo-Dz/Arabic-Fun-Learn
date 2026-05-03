@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Arabic for Kids"
+version = "1.0.0"
+id = "artifacts/arabic-kids"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21236
+
+[services.development]
+run = "pnpm --filter @workspace/arabic-kids run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/arabic-kids", "run", "build" ]
+publicDir = "artifacts/arabic-kids/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21236"
+BASE_PATH = "/"
