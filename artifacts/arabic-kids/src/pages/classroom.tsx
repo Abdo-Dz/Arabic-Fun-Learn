@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, Search } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -40,8 +40,8 @@ const CAT_COLORS: Record<string, { bg: string; border: string; text: string; acc
   people:    { bg: "bg-emerald-50", border: "border-emerald-300",text: "text-emerald-800",accent: "#059669" },
 };
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
-const item = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
+const item: Variants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } };
 
 export default function Classroom() {
   const [cat, setCat] = useState("all");

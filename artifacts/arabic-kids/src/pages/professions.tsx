@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2 } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -40,7 +40,7 @@ const CAT_COLORS: Record<string, { bg: string; border: string; text: string; acc
   creative:  { bg: "bg-purple-50",  border: "border-purple-300",  text: "text-purple-800",  accent: "#9333ea" },
 };
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
 const cardItem = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } };
 
 export default function Professions() {

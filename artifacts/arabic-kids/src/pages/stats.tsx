@@ -1,16 +1,16 @@
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Star, Flame, Trophy, BookOpen, Award } from "lucide-react";
 import { useGetStats } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
 import { ProgressBar } from "@/components/ProgressBar";
 import { BADGE_LABELS, BADGE_DESCRIPTIONS } from "@/lib/stars";
 
-const container = {
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.08 } },
 };
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } },
 };

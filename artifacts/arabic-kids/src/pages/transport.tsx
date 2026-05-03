@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2 } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -36,8 +36,8 @@ const CAT_COLORS: Record<string, { bg: string; border: string; text: string; acc
   sea:  { bg: "bg-blue-50",    border: "border-blue-300",    text: "text-blue-800",    accent: "#1d4ed8" },
 };
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
-const item = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
+const item: Variants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } };
 
 export default function Transport() {
   const [cat, setCat] = useState("all");

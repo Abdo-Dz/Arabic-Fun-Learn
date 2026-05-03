@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, Sun, Moon, Smile, Heart, Star } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -63,8 +63,8 @@ const CATEGORIES = [
   },
 ];
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
-const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
+const item: Variants = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } } };
 
 export default function Phrases() {
   const [speaking, setSpeaking] = useState<string | null>(null);

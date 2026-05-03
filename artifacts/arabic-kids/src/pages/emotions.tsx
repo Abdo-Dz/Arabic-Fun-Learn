@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, Smile } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -28,8 +28,8 @@ const CATS = [
   { id: "other", label: "Other", emoji: "😩" },
 ];
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-const item = { hidden: { opacity: 0, scale: 0.85 }, show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 320, damping: 24 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+const item: Variants = { hidden: { opacity: 0, scale: 0.85 }, show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 320, damping: 24 } } };
 
 export default function Emotions() {
   const [cat, setCat] = useState("all");

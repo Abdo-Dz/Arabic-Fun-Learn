@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2 } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -17,8 +17,8 @@ const COLORS = [
   { arabic: "بُنِّي", english: "Brown", bg: "#92400E", text: "white", example: "دُبّ بُنِّي", exampleEn: "A brown bear" },
 ];
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
-const item = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
+const item: Variants = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } } };
 
 export default function Colors() {
   const [active, setActive] = useState<string | null>(null);

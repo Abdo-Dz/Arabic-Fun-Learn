@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, Info } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -42,8 +42,8 @@ const FORM_LABELS = [
   { key: "final", label: "End", labelAr: "آخِر الكَلِمَة", desc: "Used at the end of a word" },
 ] as const;
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
-const item = {
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
+const item: Variants = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } },
 };

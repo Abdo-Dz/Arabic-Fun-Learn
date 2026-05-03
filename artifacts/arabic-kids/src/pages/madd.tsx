@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, ArrowRight } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -108,8 +108,8 @@ const MADD_TYPES = [
   },
 ];
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
-const item = {
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
+const item: Variants = {
   hidden: { opacity: 0, scale: 0.9 },
   show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 22 } },
 };

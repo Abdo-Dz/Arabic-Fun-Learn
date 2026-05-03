@@ -1,15 +1,15 @@
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Lock } from "lucide-react";
 import { useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
 import { LessonTypeIcon } from "@/components/LessonTypeIcon";
 
-const container = {
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.07 } },
 };
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, scale: 0.92 },
   show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 22 } },
 };

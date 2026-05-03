@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import {
   Search, List, Layers, CreditCard, AlignLeft, Mic2, Waves, Link2,
   BookMarked, Hash, Palette, Shapes, Box, PawPrint, ArrowLeftRight,
@@ -116,8 +116,8 @@ const SECTIONS = [
 
 const ALL_TOOLS = SECTIONS.flatMap((s) => s.tools.map((t) => ({ ...t, section: s.heading })));
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
-const item = {
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
+const item: Variants = {
   hidden: { opacity: 0, y: 10 },
   show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } },
 };

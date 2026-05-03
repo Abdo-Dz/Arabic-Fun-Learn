@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, RotateCcw } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 
@@ -243,7 +243,7 @@ function ShapeRenderer({ shape, rotating }: { shape: typeof SHAPES[0]; rotating:
   }
 }
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 const cardAnim = {
   hidden: { opacity: 0, scale: 0.88, y: 16 },
   show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } },

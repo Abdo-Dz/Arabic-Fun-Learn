@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowLeft, Volume2, Search } from "lucide-react";
 import { speakArabic } from "@/lib/speech";
 import { WORD_ILLUSTRATIONS } from "@/components/illustrations";
@@ -36,8 +36,8 @@ const ALL_LETTERS = [
   { letter: "ي", name: "Ya", nameAr: "يَاء", transliteration: "y", exampleWord: "Hand", exampleWordAr: "يَد", forms: { isolated: "ي", initial: "يـ", medial: "ـيـ", final: "ـي" } },
 ];
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.03 } } };
-const item = {
+const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.03 } } };
+const item: Variants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } },
 };
