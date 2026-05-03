@@ -25,6 +25,11 @@ import Madd from "@/pages/madd";
 import Ligatures from "@/pages/ligatures";
 import Shapes3D from "@/pages/shapes-3d";
 import Animals from "@/pages/animals";
+import Explore from "@/pages/explore";
+import Body from "@/pages/body";
+import Food from "@/pages/food";
+import Family from "@/pages/family";
+import Memory from "@/pages/memory";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -91,6 +96,11 @@ function Layout() {
             <Route path="/ligatures">{() => <AnimatedRoute component={Ligatures} />}</Route>
             <Route path="/shapes-3d">{() => <AnimatedRoute component={Shapes3D} />}</Route>
             <Route path="/animals">{() => <AnimatedRoute component={Animals} />}</Route>
+            <Route path="/explore">{() => <AnimatedRoute component={Explore} />}</Route>
+            <Route path="/body">{() => <AnimatedRoute component={Body} />}</Route>
+            <Route path="/food">{() => <AnimatedRoute component={Food} />}</Route>
+            <Route path="/family">{() => <AnimatedRoute component={Family} />}</Route>
+            <Route path="/memory">{() => <AnimatedRoute component={Memory} />}</Route>
             <Route>{() => <AnimatedRoute component={NotFound} />}</Route>
           </Switch>
         </AnimatePresence>

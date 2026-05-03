@@ -4,7 +4,7 @@ import {
   Star, Flame, BookOpen, Trophy, CreditCard, List, Hash,
   Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
   ArrowLeftRight, AlignLeft, Layers, Zap, Mic2, Waves, Link2,
-  Box, PawPrint,
+  Box, PawPrint, Heart, UtensilsCrossed, Users,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -41,6 +41,9 @@ const TOOL_SECTIONS = [
       { href: "/shapes", label: "2D Shapes", sub: "9 shapes", icon: Shapes, gradient: "from-indigo-400 to-violet-500" },
       { href: "/shapes-3d", label: "3D Shapes", sub: "Cube, sphere…", icon: Box, gradient: "from-violet-500 to-indigo-600" },
       { href: "/animals", label: "Animals", sub: "27 animals", icon: PawPrint, gradient: "from-green-500 to-emerald-600" },
+      { href: "/body", label: "Body Parts", sub: "Head to toe", icon: Heart, gradient: "from-red-400 to-rose-500" },
+      { href: "/food", label: "Food & Drinks", sub: "Fruits, meals…", icon: UtensilsCrossed, gradient: "from-orange-400 to-amber-500" },
+      { href: "/family", label: "Family", sub: "Family members", icon: Users, gradient: "from-pink-500 to-rose-600" },
       { href: "/opposites", label: "Opposites", sub: "12 word pairs", icon: ArrowLeftRight, gradient: "from-rose-400 to-pink-500" },
     ],
   },
@@ -53,10 +56,11 @@ const TOOL_SECTIONS = [
     ],
   },
   {
-    heading: "Practice & Progress",
+    heading: "Practice & Games",
     color: "text-yellow-600",
     tools: [
-      { href: "/quiz", label: "Quiz", sub: "Test your knowledge", icon: Zap, gradient: "from-yellow-400 to-amber-500" },
+      { href: "/quiz", label: "Quiz", sub: "10-question test", icon: Zap, gradient: "from-yellow-400 to-amber-500" },
+      { href: "/memory", label: "Memory Game", sub: "Match pairs", icon: Layers, gradient: "from-purple-400 to-violet-500" },
       { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-orange-400 to-rose-500" },
     ],
   },

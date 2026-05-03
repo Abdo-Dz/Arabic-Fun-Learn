@@ -1,12 +1,12 @@
 import { Link, useLocation } from "wouter";
-import { Home, BookOpen, AlignJustify, MessageSquare, Trophy } from "lucide-react";
+import { Home, BookOpen, Compass, Zap, Trophy } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Home", icon: Home },
+  { href: "/",        label: "Home",    icon: Home },
   { href: "/lessons", label: "Lessons", icon: BookOpen },
-  { href: "/alphabet", label: "Alphabet", icon: AlignJustify },
-  { href: "/words", label: "Words", icon: MessageSquare },
-  { href: "/stats", label: "Progress", icon: Trophy },
+  { href: "/explore", label: "Explore", icon: Compass },
+  { href: "/quiz",    label: "Quiz",    icon: Zap },
+  { href: "/stats",   label: "Progress", icon: Trophy },
 ];
 
 export function BottomNav() {
