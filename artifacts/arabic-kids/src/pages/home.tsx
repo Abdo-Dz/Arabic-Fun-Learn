@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   Star, Flame, BookOpen, Trophy, CreditCard, List, Hash,
   Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
-  ArrowLeftRight, AlignLeft, Layers, Zap,
+  ArrowLeftRight, AlignLeft, Layers, Zap, Mic2, Waves, Link2,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -19,6 +19,15 @@ const TOOL_SECTIONS = [
       { href: "/letter-forms", label: "Letter Forms", sub: "4 shapes each", icon: Layers, gradient: "from-fuchsia-500 to-violet-600" },
       { href: "/flashcards", label: "Flashcards", sub: "Flip & study", icon: CreditCard, gradient: "from-orange-400 to-rose-500" },
       { href: "/sentences", label: "Sentences", sub: "Word by word", icon: AlignLeft, gradient: "from-sky-500 to-blue-600" },
+    ],
+  },
+  {
+    heading: "Pronunciation & Vowels",
+    color: "text-teal-600",
+    tools: [
+      { href: "/harakat", label: "Harakat", sub: "Vowel marks", icon: Mic2, gradient: "from-teal-500 to-cyan-600" },
+      { href: "/madd", label: "Long Vowels", sub: "ا و ي stretch", icon: Waves, gradient: "from-blue-400 to-indigo-500" },
+      { href: "/ligatures", label: "Special Rules", sub: "لا + ☀️🌙", icon: Link2, gradient: "from-violet-400 to-purple-600" },
     ],
   },
   {

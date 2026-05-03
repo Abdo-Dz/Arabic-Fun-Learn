@@ -20,6 +20,9 @@ import Opposites from "@/pages/opposites";
 import Sentences from "@/pages/sentences";
 import Quiz from "@/pages/quiz";
 import LetterForms from "@/pages/letter-forms";
+import Harakat from "@/pages/harakat";
+import Madd from "@/pages/madd";
+import Ligatures from "@/pages/ligatures";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -81,6 +84,9 @@ function Layout() {
             <Route path="/opposites">{() => <AnimatedRoute component={Opposites} />}</Route>
             <Route path="/sentences">{() => <AnimatedRoute component={Sentences} />}</Route>
             <Route path="/quiz">{() => <AnimatedRoute component={Quiz} />}</Route>
+            <Route path="/harakat">{() => <AnimatedRoute component={Harakat} />}</Route>
+            <Route path="/madd">{() => <AnimatedRoute component={Madd} />}</Route>
+            <Route path="/ligatures">{() => <AnimatedRoute component={Ligatures} />}</Route>
             <Route>{() => <AnimatedRoute component={NotFound} />}</Route>
           </Switch>
         </AnimatePresence>
