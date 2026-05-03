@@ -135,7 +135,7 @@ export default function ListenGame() {
           </div>
         </header>
         <div className="max-w-sm mx-auto px-6 py-12 flex flex-col items-center text-center gap-6">
-          <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="text-8xl">👂</motion.div>
+          <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" as const, stiffness: 260, damping: 20 }} className="text-8xl">👂</motion.div>
           <div>
             <h2 className="text-2xl font-extrabold text-foreground mb-2">Listening Game</h2>
             <p className="text-muted-foreground text-sm leading-relaxed">You will <strong>hear</strong> an Arabic word spoken aloud. Then tap the matching card from the 4 choices. 10 rounds — can you score 10/10?</p>
@@ -166,7 +166,7 @@ export default function ListenGame() {
           <h1 className="text-xl font-extrabold">Game Over!</h1>
         </header>
         <div className="max-w-sm mx-auto px-6 py-10 flex flex-col items-center text-center gap-6">
-          <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 18 }} className="text-8xl">
+          <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring" as const, stiffness: 260, damping: 18 }} className="text-8xl">
             {starsEarned === 3 ? "🏆" : starsEarned === 2 ? "🥈" : starsEarned === 1 ? "🥉" : "💪"}
           </motion.div>
           <div>
@@ -177,7 +177,7 @@ export default function ListenGame() {
           </div>
           <div className="flex gap-2 text-4xl">
             {Array.from({ length: 3 }).map((_, i) => (
-              <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: i < starsEarned ? 1 : 0.7 }} transition={{ delay: i * 0.15, type: "spring" }}
+              <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: i < starsEarned ? 1 : 0.7 }} transition={{ delay: i * 0.15, type: "spring" as const }}
                 className={i < starsEarned ? "" : "opacity-25"}>⭐</motion.span>
             ))}
           </div>

@@ -82,7 +82,7 @@ export function QuizGame({ letters, onComplete }: QuizGameProps) {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.85 }}
-          transition={{ type: "spring", stiffness: 300, damping: 24 }}
+          transition={{ type: "spring" as const, stiffness: 300, damping: 24 }}
           className="flex flex-col items-center gap-6 w-full"
         >
           <p className="text-base font-bold text-muted-foreground">What letter is this?</p>

@@ -177,7 +177,7 @@ export function TracingGame({ letters, onComplete }: TracingGameProps) {
         key={index}
         initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ type: "spring", stiffness: 280, damping: 24 }}
+        transition={{ type: "spring" as const, stiffness: 280, damping: 24 }}
         className="w-full flex flex-col items-center"
       >
         <TracingCanvas letter={letters[index]} onDone={handleLetterDone} />

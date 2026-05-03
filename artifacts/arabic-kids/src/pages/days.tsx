@@ -45,12 +45,12 @@ const TIME_WORDS = [
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
 const item = {
   hidden: { opacity: 0, x: -16 },
-  show: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 280, damping: 22 } },
+  show: { opacity: 1, x: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } },
 };
 
 const monthItem = {
   hidden: { opacity: 0, scale: 0.85 },
-  show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 22 } },
+  show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 22 } },
 };
 
 export default function Days() {

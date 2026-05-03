@@ -131,7 +131,7 @@ export default function SpellingGame() {
           </div>
         </header>
         <div className="max-w-sm mx-auto px-6 py-12 flex flex-col items-center text-center gap-6">
-          <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="text-8xl">🐝</motion.div>
+          <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" as const, stiffness: 260, damping: 20 }} className="text-8xl">🐝</motion.div>
           <div>
             <h2 className="text-2xl font-extrabold text-foreground mb-2">Spelling Bee</h2>
             <p className="text-muted-foreground text-sm leading-relaxed">You'll see an <strong>English word</strong> and 4 Arabic options. Pick the correct Arabic spelling! You have <strong>3 lives ❤️</strong> and 10 rounds.</p>
@@ -163,7 +163,7 @@ export default function SpellingGame() {
           <h1 className="text-xl font-extrabold">Spelling Bee — Done!</h1>
         </header>
         <div className="max-w-sm mx-auto px-6 py-10 flex flex-col items-center text-center gap-6">
-          <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 18 }} className="text-8xl">
+          <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring" as const, stiffness: 260, damping: 18 }} className="text-8xl">
             {starsEarned === 3 ? "🏆" : starsEarned === 2 ? "🥈" : starsEarned >= 1 ? "🥉" : "💪"}
           </motion.div>
           <div>
@@ -174,7 +174,7 @@ export default function SpellingGame() {
           </div>
           <div className="flex gap-2 text-4xl">
             {Array.from({ length: 3 }).map((_, i) => (
-              <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: i < starsEarned ? 1 : 0.7 }} transition={{ delay: i * 0.15, type: "spring" }}
+              <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: i < starsEarned ? 1 : 0.7 }} transition={{ delay: i * 0.15, type: "spring" as const }}
                 className={i < starsEarned ? "" : "opacity-25"}>⭐</motion.span>
             ))}
           </div>

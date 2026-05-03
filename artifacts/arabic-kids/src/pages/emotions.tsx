@@ -29,7 +29,7 @@ const CATS = [
 ];
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-const item = { hidden: { opacity: 0, scale: 0.85 }, show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 320, damping: 24 } } };
+const item = { hidden: { opacity: 0, scale: 0.85 }, show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 320, damping: 24 } } };
 
 export default function Emotions() {
   const [cat, setCat] = useState("all");
@@ -79,7 +79,7 @@ export default function Emotions() {
               initial={{ opacity: 0, y: -10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 340, damping: 26 }}
+              transition={{ type: "spring" as const, stiffness: 340, damping: 26 }}
               className={`${selected.bg} border-2 ${selected.border} rounded-3xl p-5`}
             >
               <div className="flex items-center gap-5">
@@ -87,7 +87,7 @@ export default function Emotions() {
                   key={selected.emoji}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                  transition={{ type: "spring" as const, stiffness: 400, damping: 18 }}
                   className="text-7xl"
                 >{selected.emoji}</motion.span>
                 <div className="flex-1">

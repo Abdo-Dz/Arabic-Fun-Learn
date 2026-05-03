@@ -89,6 +89,7 @@ export default function Quiz() {
       const t = setTimeout(handleSpeak, 400);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [current, q.promptType, handleSpeak]);
 
   const handleChoice = (idx: number) => {
@@ -134,13 +135,13 @@ export default function Quiz() {
           <h1 className="text-xl font-extrabold">Quiz Results</h1>
         </header>
         <div className="flex-1 flex flex-col items-center justify-center px-6 pb-16 text-center">
-          <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+          <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring" as const, stiffness: 300, damping: 20 }}>
             <div className="text-7xl mb-4">{score >= 9 ? "🏆" : score >= 6 ? "🎉" : score >= 4 ? "😊" : "💪"}</div>
             <h2 className="text-3xl font-black mb-2">{score >= 9 ? "Amazing!" : score >= 6 ? "Well Done!" : score >= 4 ? "Good Try!" : "Keep Practicing!"}</h2>
             <p className="text-muted-foreground mb-6">You got <span className="font-black text-foreground text-xl">{score}</span> out of <span className="font-black text-foreground text-xl">{QUIZ_LENGTH}</span> correct</p>
             <div className="flex justify-center gap-2 mb-8">
               {[1, 2, 3].map((s) => (
-                <motion.div key={s} initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: s * 0.15, type: "spring" }}>
+                <motion.div key={s} initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: s * 0.15, type: "spring" as const }}>
                   <Star size={40} className={s <= stars ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"} />
                 </motion.div>
               ))}

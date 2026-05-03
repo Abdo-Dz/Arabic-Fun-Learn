@@ -41,7 +41,7 @@ const CAT_COLORS: Record<string, { bg: string; border: string; text: string; acc
 };
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } };
-const cardItem = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } } };
+const cardItem = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } };
 
 export default function Professions() {
   const [cat, setCat] = useState("all");
@@ -81,7 +81,7 @@ export default function Professions() {
         <AnimatePresence mode="wait">
           {selected && (
             <motion.div key={selected.id} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-              transition={{ type: "spring", stiffness: 340, damping: 26 }}
+              transition={{ type: "spring" as const, stiffness: 340, damping: 26 }}
               className={`${colors.bg} border-2 ${colors.border} rounded-3xl p-5`}>
               <div className="flex items-center gap-4">
                 <motion.span key={selected.emoji} initial={{ scale: 0.5, rotate: -15 }} animate={{ scale: 1, rotate: 0 }} className="text-6xl">{selected.emoji}</motion.span>

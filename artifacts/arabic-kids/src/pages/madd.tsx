@@ -111,7 +111,7 @@ const MADD_TYPES = [
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
 const item = {
   hidden: { opacity: 0, scale: 0.9 },
-  show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 22 } },
+  show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 22 } },
 };
 
 // Per-letter Madd word examples. Falls back to madd.words if letter not listed.

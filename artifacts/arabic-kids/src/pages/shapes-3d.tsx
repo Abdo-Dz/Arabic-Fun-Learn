@@ -246,7 +246,7 @@ function ShapeRenderer({ shape, rotating }: { shape: typeof SHAPES[0]; rotating:
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 const cardAnim = {
   hidden: { opacity: 0, scale: 0.88, y: 16 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 280, damping: 22 } },
+  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } },
 };
 
 export default function Shapes3D() {
@@ -259,7 +259,7 @@ export default function Shapes3D() {
     const style = document.createElement("style");
     style.textContent = `@keyframes spin3d { from { transform: rotateX(-22deg) rotateY(0deg); } to { transform: rotateX(-22deg) rotateY(360deg); } }`;
     document.head.appendChild(style);
-    return () => document.head.removeChild(style);
+    return () => { document.head.removeChild(style); };
   }, []);
 
   const handleSpeak = (shape: typeof SHAPES[0]) => {

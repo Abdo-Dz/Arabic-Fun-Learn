@@ -65,7 +65,7 @@ export function AlphabetGame({ letters, onComplete }: AlphabetGameProps) {
           initial={{ opacity: 0, x: direction * 60 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -direction * 60 }}
-          transition={{ type: "spring", stiffness: 280, damping: 26 }}
+          transition={{ type: "spring" as const, stiffness: 280, damping: 26 }}
           className="w-full flex flex-col items-center gap-4"
         >
           {/* Main letter display */}

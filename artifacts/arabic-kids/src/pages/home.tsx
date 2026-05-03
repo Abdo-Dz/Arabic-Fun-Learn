@@ -304,7 +304,7 @@ export default function Home() {
             {(lessons ?? []).slice(0, 6).map((lesson) => (
               <motion.div
                 key={lesson.id}
-                variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } } }}
+                variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } } }}
               >
                 <Link href={`/lessons/${lesson.id}`}>
                   <div

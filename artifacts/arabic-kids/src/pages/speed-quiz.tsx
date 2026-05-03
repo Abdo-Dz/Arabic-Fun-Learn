@@ -165,7 +165,7 @@ export default function SpeedQuiz() {
         </div>
       </header>
       <div className="max-w-sm mx-auto px-6 py-12 flex flex-col items-center text-center gap-6">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 20 }} className="text-8xl">⚡</motion.div>
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" as const, stiffness: 260, damping: 20 }} className="text-8xl">⚡</motion.div>
         <div>
           <h2 className="text-2xl font-extrabold mb-2">Speed Quiz</h2>
           <p className="text-muted-foreground text-sm leading-relaxed">See an <strong>Arabic word</strong>, pick the right English meaning before the timer runs out! You have <strong>5 seconds</strong> per question.</p>
@@ -192,13 +192,13 @@ export default function SpeedQuiz() {
         <h1 className="text-xl font-extrabold">Speed Quiz — Done!</h1>
       </header>
       <div className="max-w-sm mx-auto px-6 py-8 flex flex-col items-center text-center gap-5">
-        <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 18 }} className="text-7xl">
+        <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring" as const, stiffness: 260, damping: 18 }} className="text-7xl">
           {starsEarned === 3 ? "🏆" : starsEarned === 2 ? "🥈" : starsEarned === 1 ? "🥉" : "💪"}
         </motion.div>
         <p className="text-4xl font-black">{score} / {TOTAL_ROUNDS}</p>
         <div className="flex gap-2 text-4xl">
           {Array.from({ length: 3 }).map((_, i) => (
-            <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: i < starsEarned ? 1 : 0.7 }} transition={{ delay: i * 0.15, type: "spring" }}
+            <motion.span key={i} initial={{ scale: 0 }} animate={{ scale: i < starsEarned ? 1 : 0.7 }} transition={{ delay: i * 0.15, type: "spring" as const }}
               className={i < starsEarned ? "" : "opacity-25"}>⭐</motion.span>
           ))}
         </div>

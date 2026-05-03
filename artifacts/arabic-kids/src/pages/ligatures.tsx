@@ -130,7 +130,7 @@ export default function Ligatures() {
                   key={i}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.08, type: "spring", stiffness: 280, damping: 22 }}
+                  transition={{ delay: i * 0.08, type: "spring" as const, stiffness: 280, damping: 22 }}
                   className="bg-card border border-border rounded-2xl overflow-hidden"
                 >
                   <div className="flex items-center gap-4 p-4">

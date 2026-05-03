@@ -84,7 +84,7 @@ export function ListeningGame({ letters, onComplete }: ListeningGameProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          transition={{ type: "spring", stiffness: 280, damping: 24 }}
+          transition={{ type: "spring" as const, stiffness: 280, damping: 24 }}
           className="flex flex-col items-center gap-6 w-full"
         >
           <p className="text-base font-bold text-muted-foreground">Listen and find the letter!</p>

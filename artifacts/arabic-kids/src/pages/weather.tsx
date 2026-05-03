@@ -35,7 +35,7 @@ const PHRASES = [
 ];
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-const item = { hidden: { opacity: 0, scale: 0.88 }, show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 320, damping: 24 } } };
+const item = { hidden: { opacity: 0, scale: 0.88 }, show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 320, damping: 24 } } };
 
 export default function Weather() {
   const [selected, setSelected] = useState<typeof WEATHER[0] | null>(null);
@@ -79,7 +79,7 @@ export default function Weather() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ type: "spring", stiffness: 340, damping: 26 }}
+              transition={{ type: "spring" as const, stiffness: 340, damping: 26 }}
               className={`${selected.bg} border-2 ${selected.border} rounded-3xl p-5`}
             >
               <div className="flex items-center gap-4">

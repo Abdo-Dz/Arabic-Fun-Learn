@@ -132,7 +132,7 @@ export default function Flashcards() {
             initial={{ opacity: 0, x: direction * 80 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -direction * 80 }}
-            transition={{ type: "spring", stiffness: 280, damping: 26 }}
+            transition={{ type: "spring" as const, stiffness: 280, damping: 26 }}
             className="w-full max-w-sm"
           >
             <motion.div

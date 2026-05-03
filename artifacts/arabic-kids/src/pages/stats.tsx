@@ -12,7 +12,7 @@ const container = {
 };
 const item = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 280, damping: 22 } },
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 280, damping: 22 } },
 };
 
 const ALL_BADGES = ["first_steps", "star_collector", "on_fire", "alphabet_hero", "quiz_master"];

@@ -134,7 +134,7 @@ export default function LessonPlayer({ lessonId }: LessonPlayerProps) {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -30 }}
-              transition={{ type: "spring", stiffness: 280, damping: 26 }}
+              transition={{ type: "spring" as const, stiffness: 280, damping: 26 }}
               className="flex flex-col items-center gap-6 py-8"
             >
               {/* Big letter preview */}
@@ -174,7 +174,7 @@ export default function LessonPlayer({ lessonId }: LessonPlayerProps) {
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
-              transition={{ type: "spring", stiffness: 280, damping: 26 }}
+              transition={{ type: "spring" as const, stiffness: 280, damping: 26 }}
             >
               {lesson.type === "alphabet" && (
                 <AlphabetGame letters={lesson.letters} onComplete={handleGameComplete} />
@@ -200,7 +200,7 @@ export default function LessonPlayer({ lessonId }: LessonPlayerProps) {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ type: "spring", stiffness: 280, damping: 26 }}
+              transition={{ type: "spring" as const, stiffness: 280, damping: 26 }}
               className="flex flex-col items-center gap-6 py-8"
             >
               <div className="text-center">
@@ -216,7 +216,7 @@ export default function LessonPlayer({ lessonId }: LessonPlayerProps) {
               <motion.div
                 initial={{ scale: 0.5, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.2, type: "spring", stiffness: 260 }}
+                transition={{ delay: 0.2, type: "spring" as const, stiffness: 260 }}
                 className="flex gap-3"
               >
                 {Array.from({ length: 3 }).map((_, i) => (
@@ -224,7 +224,7 @@ export default function LessonPlayer({ lessonId }: LessonPlayerProps) {
                     key={i}
                     initial={{ rotate: -20, scale: 0 }}
                     animate={{ rotate: 0, scale: 1 }}
-                    transition={{ delay: 0.3 + i * 0.15, type: "spring", stiffness: 300 }}
+                    transition={{ delay: 0.3 + i * 0.15, type: "spring" as const, stiffness: 300 }}
                   >
                     <Star
                       size={56}
