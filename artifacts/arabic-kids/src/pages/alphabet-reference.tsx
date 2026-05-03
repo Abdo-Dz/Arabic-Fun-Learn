@@ -90,15 +90,21 @@ export default function AlphabetReference() {
             className="bg-gradient-to-br from-primary/10 to-teal-50 border-2 border-primary/20 rounded-3xl p-5"
           >
             <div className="flex items-start gap-4">
-              <div className="flex flex-col items-center gap-0">
+              <div className="flex flex-col items-center gap-1">
                 <div className="h-24 flex items-center justify-center">
                   <span className="font-arabic text-7xl text-primary font-bold" dir="rtl">{selected.letter}</span>
                 </div>
                 <button
                   onClick={() => speakArabic(selected.nameAr)}
-                  className="flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all mt-2"
+                  className="flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all"
                 >
-                  <Volume2 size={13} /> Hear
+                  <Volume2 size={13} /> Letter
+                </button>
+                <button
+                  onClick={() => speakArabic(selected.exampleWordAr)}
+                  className="flex items-center gap-1.5 bg-teal-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-teal-600 active:scale-95 transition-all"
+                >
+                  <Volume2 size={13} /> Word
                 </button>
               </div>
               <div className="flex-1">
@@ -127,10 +133,14 @@ export default function AlphabetReference() {
                 )}
               </div>
             </div>
-            <div className="mt-3 bg-white/60 rounded-2xl px-4 py-2 flex items-center justify-between">
+            <button
+              onClick={() => speakArabic(selected.exampleWordAr)}
+              className="mt-3 bg-white/60 rounded-2xl px-4 py-2 flex items-center justify-between w-full hover:bg-white/90 active:scale-[0.98] transition-all"
+            >
               <span className="text-sm font-semibold text-foreground">{selected.exampleWord}</span>
               <span className="font-arabic text-xl text-accent font-bold" dir="rtl">{selected.exampleWordAr}</span>
-            </div>
+              <Volume2 size={14} className="text-teal-500 flex-shrink-0" />
+            </button>
             <button onClick={() => setSelected(null)} className="mt-3 text-xs text-muted-foreground font-semibold w-full text-center hover:text-foreground transition-colors">
               Close ✕
             </button>

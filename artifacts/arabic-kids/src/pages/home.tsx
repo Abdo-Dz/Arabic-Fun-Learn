@@ -4,7 +4,7 @@ import {
   Star, Flame, BookOpen, Trophy, CreditCard, List, Hash,
   Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
   ArrowLeftRight, AlignLeft, Layers, Zap, Mic2, Waves, Link2,
-  Box, PawPrint, Heart, UtensilsCrossed, Users,
+  Box, PawPrint, Heart, UtensilsCrossed, Users, PenLine,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -53,6 +53,8 @@ const TOOL_SECTIONS = [
     tools: [
       { href: "/phrases", label: "Phrases", sub: "Greetings & more", icon: MessageCircle, gradient: "from-amber-400 to-orange-500" },
       { href: "/days", label: "Days & Time", sub: "Days & months", icon: CalendarDays, gradient: "from-blue-400 to-indigo-500" },
+      { href: "/pronouns", label: "Pronouns", sub: "أنا، أنتَ، هو…", icon: Users, gradient: "from-violet-400 to-purple-500" },
+      { href: "/verbs", label: "Verbs", sub: "Past & present", icon: PenLine, gradient: "from-orange-500 to-red-500" },
     ],
   },
   {

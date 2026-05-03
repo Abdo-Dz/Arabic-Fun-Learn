@@ -5,7 +5,7 @@ import {
   Search, List, Layers, CreditCard, AlignLeft, Mic2, Waves, Link2,
   BookMarked, Hash, Palette, Shapes, Box, PawPrint, ArrowLeftRight,
   MessageCircle, CalendarDays, Zap, Trophy, BookOpen, Heart, UtensilsCrossed,
-  Gamepad2,
+  Gamepad2, Users, PenLine,
 } from "lucide-react";
 
 const SECTIONS = [
@@ -62,6 +62,8 @@ const SECTIONS = [
     tools: [
       { href: "/phrases", label: "Phrases", sub: "Greetings & daily talk", icon: MessageCircle, gradient: "from-amber-400 to-orange-500" },
       { href: "/days", label: "Days & Time", sub: "Days, months, seasons", icon: CalendarDays, gradient: "from-blue-400 to-indigo-500" },
+      { href: "/pronouns", label: "Pronouns", sub: "أنا، أنتَ، هو، هي…", icon: Users, gradient: "from-violet-400 to-purple-500" },
+      { href: "/verbs", label: "Verbs", sub: "Past & present tense", icon: PenLine, gradient: "from-orange-500 to-red-500" },
     ],
   },
   {

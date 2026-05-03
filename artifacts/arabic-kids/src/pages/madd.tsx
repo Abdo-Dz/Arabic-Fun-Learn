@@ -114,6 +114,81 @@ const item = {
   show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 22 } },
 };
 
+// Per-letter Madd word examples. Falls back to madd.words if letter not listed.
+type MaddWord = { arabic: string; romanized: string; meaning: string; hasLong: boolean };
+const LETTER_MADD_EXAMPLES: Record<string, Record<string, MaddWord[]>> = {
+  "ب": {
+    alif: [{ arabic: "بَاب", romanized: "baab", meaning: "Door", hasLong: true }, { arabic: "بَادِيَة", romanized: "baadiya", meaning: "Desert", hasLong: true }, { arabic: "بَيْت", romanized: "bayt", meaning: "House (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "بُوم", romanized: "boom", meaning: "Owl", hasLong: true }, { arabic: "بُوق", romanized: "booq", meaning: "Bugle/Horn", hasLong: true }, { arabic: "بَحْر", romanized: "bahr", meaning: "Sea (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "بَعِيد", romanized: "ba'eed", meaning: "Far", hasLong: true }, { arabic: "بَرِيء", romanized: "baree'", meaning: "Innocent", hasLong: true }, { arabic: "بَيْت", romanized: "bayt", meaning: "House (no ya madd)", hasLong: false }],
+  },
+  "ت": {
+    alif: [{ arabic: "تَاج", romanized: "taaj", meaning: "Crown", hasLong: true }, { arabic: "تَارِيخ", romanized: "taarikh", meaning: "History", hasLong: true }, { arabic: "تَعَلَّمَ", romanized: "ta'allama", meaning: "He learned (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "تُوت", romanized: "toot", meaning: "Mulberry/Blackberry", hasLong: true }, { arabic: "تُوبَة", romanized: "tooba", meaning: "Repentance", hasLong: true }, { arabic: "تِين", romanized: "teen", meaning: "Figs (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "تَلْمِيذ", romanized: "talmeedh", meaning: "Student", hasLong: true }, { arabic: "تَمِيز", romanized: "tameez", meaning: "Excellence/Grammar case", hasLong: true }, { arabic: "تَمْر", romanized: "tamr", meaning: "Dates (no ya madd)", hasLong: false }],
+  },
+  "ج": {
+    alif: [{ arabic: "جَامِع", romanized: "jaami'", meaning: "Mosque", hasLong: true }, { arabic: "جَار", romanized: "jaar", meaning: "Neighbor", hasLong: true }, { arabic: "جَبَل", romanized: "jabal", meaning: "Mountain (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "جُوع", romanized: "joo'", meaning: "Hunger", hasLong: true }, { arabic: "جُود", romanized: "jood", meaning: "Generosity", hasLong: true }, { arabic: "جَمَل", romanized: "jamal", meaning: "Camel (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "جَمِيل", romanized: "jameel", meaning: "Beautiful", hasLong: true }, { arabic: "جَدِيد", romanized: "jadeed", meaning: "New", hasLong: true }, { arabic: "جَبَل", romanized: "jabal", meaning: "Mountain (no ya madd)", hasLong: false }],
+  },
+  "ح": {
+    alif: [{ arabic: "حَاتِم", romanized: "haatim", meaning: "Hatem (name)", hasLong: true }, { arabic: "حَارَّة", romanized: "haarra", meaning: "Hot alley", hasLong: true }, { arabic: "حَجَر", romanized: "hajar", meaning: "Stone (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "حُوت", romanized: "hoot", meaning: "Whale", hasLong: true }, { arabic: "حُور", romanized: "hoor", meaning: "Beautiful-eyed (pl)", hasLong: true }, { arabic: "حُبّ", romanized: "hubb", meaning: "Love (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "حَكِيم", romanized: "hakeem", meaning: "Wise", hasLong: true }, { arabic: "حَلِيم", romanized: "haleem", meaning: "Gentle/Patient", hasLong: true }, { arabic: "حَجَر", romanized: "hajar", meaning: "Stone (no ya madd)", hasLong: false }],
+  },
+  "د": {
+    alif: [{ arabic: "دَار", romanized: "daar", meaning: "House/Home", hasLong: true }, { arabic: "دَاخِل", romanized: "daakhil", meaning: "Inside", hasLong: true }, { arabic: "دَرْس", romanized: "dars", meaning: "Lesson (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "دُود", romanized: "dood", meaning: "Worms", hasLong: true }, { arabic: "دُور", romanized: "door", meaning: "Turns/Roles", hasLong: true }, { arabic: "دَجَاج", romanized: "dajaaj", meaning: "Chicken (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "دَقِيق", romanized: "daqeeq", meaning: "Fine/Flour", hasLong: true }, { arabic: "دَرِيئَة", romanized: "daree'a", meaning: "Shield/Buffer", hasLong: true }, { arabic: "دَرْس", romanized: "dars", meaning: "Lesson (no ya madd)", hasLong: false }],
+  },
+  "ر": {
+    alif: [{ arabic: "رَاحَة", romanized: "raaha", meaning: "Rest/Comfort", hasLong: true }, { arabic: "رَاكِب", romanized: "raakib", meaning: "Rider", hasLong: true }, { arabic: "رَجُل", romanized: "rajul", meaning: "Man (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "رُوح", romanized: "rooh", meaning: "Soul/Spirit", hasLong: true }, { arabic: "رُوضَة", romanized: "rawDa", meaning: "Garden", hasLong: true }, { arabic: "رَجُل", romanized: "rajul", meaning: "Man (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "رَحِيم", romanized: "raheem", meaning: "Merciful", hasLong: true }, { arabic: "رَفِيق", romanized: "rafeeq", meaning: "Companion", hasLong: true }, { arabic: "رَأْس", romanized: "ra's", meaning: "Head (no ya madd)", hasLong: false }],
+  },
+  "س": {
+    alif: [{ arabic: "سَاعَة", romanized: "saa'a", meaning: "Hour/Watch", hasLong: true }, { arabic: "سَاكِن", romanized: "saakin", meaning: "Resident", hasLong: true }, { arabic: "سَمَكَة", romanized: "samaka", meaning: "Fish (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "سُوق", romanized: "sooq", meaning: "Market", hasLong: true }, { arabic: "سُور", romanized: "soor", meaning: "Wall/Fence", hasLong: true }, { arabic: "سَمَاء", romanized: "samaa'", meaning: "Sky (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "سَعِيد", romanized: "sa'eed", meaning: "Happy", hasLong: true }, { arabic: "سَرِيع", romanized: "saree'", meaning: "Fast", hasLong: true }, { arabic: "سَمَكَة", romanized: "samaka", meaning: "Fish (no ya madd)", hasLong: false }],
+  },
+  "ش": {
+    alif: [{ arabic: "شَارِع", romanized: "shaari'", meaning: "Street", hasLong: true }, { arabic: "شَاهِد", romanized: "shaahid", meaning: "Witness", hasLong: true }, { arabic: "شَجَرَة", romanized: "shajara", meaning: "Tree (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "شُوط", romanized: "shoot", meaning: "Round/Lap", hasLong: true }, { arabic: "شُور", romanized: "shoor", meaning: "Advice (dialect)", hasLong: true }, { arabic: "شَمْس", romanized: "shams", meaning: "Sun (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "شَرِيف", romanized: "shareef", meaning: "Noble/Honorable", hasLong: true }, { arabic: "شَهِيد", romanized: "shaheed", meaning: "Martyr/Witness", hasLong: true }, { arabic: "شَجَرَة", romanized: "shajara", meaning: "Tree (no ya madd)", hasLong: false }],
+  },
+  "ك": {
+    alif: [{ arabic: "كَاتِب", romanized: "kaatib", meaning: "Writer", hasLong: true }, { arabic: "كَامِل", romanized: "kaamil", meaning: "Complete/Perfect", hasLong: true }, { arabic: "كَلْب", romanized: "kalb", meaning: "Dog (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "كُوب", romanized: "koob", meaning: "Cup/Glass", hasLong: true }, { arabic: "كُوخ", romanized: "kookh", meaning: "Hut/Shack", hasLong: true }, { arabic: "كَلْب", romanized: "kalb", meaning: "Dog (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "كَرِيم", romanized: "kareem", meaning: "Generous", hasLong: true }, { arabic: "كَبِير", romanized: "kabeer", meaning: "Big/Large", hasLong: true }, { arabic: "كَلْب", romanized: "kalb", meaning: "Dog (no ya madd)", hasLong: false }],
+  },
+  "م": {
+    alif: [{ arabic: "مَاء", romanized: "maa'", meaning: "Water", hasLong: true }, { arabic: "مَاهِر", romanized: "maahir", meaning: "Skilled/Expert", hasLong: true }, { arabic: "مَدْرَسَة", romanized: "madrasa", meaning: "School (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "مُوز", romanized: "mooz", meaning: "Banana", hasLong: true }, { arabic: "مُوج", romanized: "mooj", meaning: "Wave", hasLong: true }, { arabic: "مَدْرَسَة", romanized: "madrasa", meaning: "School (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "مَجِيد", romanized: "majeed", meaning: "Glorious", hasLong: true }, { arabic: "مَلِيح", romanized: "maleeh", meaning: "Handsome/Pretty", hasLong: true }, { arabic: "مَدْرَسَة", romanized: "madrasa", meaning: "School (no ya madd)", hasLong: false }],
+  },
+  "ن": {
+    alif: [{ arabic: "نَاجِح", romanized: "naajih", meaning: "Successful", hasLong: true }, { arabic: "نَام", romanized: "naam", meaning: "He slept", hasLong: true }, { arabic: "نَجْمَة", romanized: "najma", meaning: "Star (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "نُور", romanized: "noor", meaning: "Light", hasLong: true }, { arabic: "نُوع", romanized: "noo'", meaning: "Type/Kind", hasLong: true }, { arabic: "نَجْمَة", romanized: "najma", meaning: "Star (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "نَظِيف", romanized: "natheef", meaning: "Clean", hasLong: true }, { arabic: "نَبِيل", romanized: "nabeel", meaning: "Noble", hasLong: true }, { arabic: "نَجْمَة", romanized: "najma", meaning: "Star (no ya madd)", hasLong: false }],
+  },
+  "ط": {
+    alif: [{ arabic: "طَالِب", romanized: "Taalib", meaning: "Student", hasLong: true }, { arabic: "طَاهِر", romanized: "Taahir", meaning: "Pure/Clean", hasLong: true }, { arabic: "طَفْل", romanized: "Tifl", meaning: "Child (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "طُور", romanized: "Toor", meaning: "Mount Sinai", hasLong: true }, { arabic: "طُوق", romanized: "Tooq", meaning: "Necklace/Ring", hasLong: true }, { arabic: "طِفْل", romanized: "Tifl", meaning: "Child (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "طَوِيل", romanized: "Taweel", meaning: "Tall/Long", hasLong: true }, { arabic: "طَرِيق", romanized: "Tareeq", meaning: "Road/Path", hasLong: true }, { arabic: "طِفْل", romanized: "Tifl", meaning: "Child (no ya madd)", hasLong: false }],
+  },
+  "ع": {
+    alif: [{ arabic: "عَالِم", romanized: "'aalim", meaning: "Scholar", hasLong: true }, { arabic: "عَابِر", romanized: "'aabir", meaning: "Passer-by", hasLong: true }, { arabic: "عَيْن", romanized: "'ayn", meaning: "Eye (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "عُود", romanized: "'ood", meaning: "Oud lute/Stick", hasLong: true }, { arabic: "عُيُون", romanized: "'uyoon", meaning: "Eyes/Springs", hasLong: true }, { arabic: "عَيْن", romanized: "'ayn", meaning: "Eye (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "عَظِيم", romanized: "'atheem", meaning: "Great/Grand", hasLong: true }, { arabic: "عَلِيم", romanized: "'aleem", meaning: "All-knowing", hasLong: true }, { arabic: "عَيْن", romanized: "'ayn", meaning: "Eye (no ya madd)", hasLong: false }],
+  },
+  "ق": {
+    alif: [{ arabic: "قَامَ", romanized: "qaama", meaning: "He stood up", hasLong: true }, { arabic: "قَادِر", romanized: "qaadir", meaning: "Capable/Able", hasLong: true }, { arabic: "قَلْب", romanized: "qalb", meaning: "Heart (no alif madd)", hasLong: false }],
+    waw:  [{ arabic: "قُوَّة", romanized: "quwwa", meaning: "Strength/Power", hasLong: true }, { arabic: "قُول", romanized: "qool", meaning: "Say! (imperative)", hasLong: true }, { arabic: "قَلْب", romanized: "qalb", meaning: "Heart (no waw madd)", hasLong: false }],
+    ya:   [{ arabic: "قَدِيم", romanized: "qadeem", meaning: "Old/Ancient", hasLong: true }, { arabic: "قَرِيب", romanized: "qareeb", meaning: "Near/Close", hasLong: true }, { arabic: "قَلْب", romanized: "qalb", meaning: "Heart (no ya madd)", hasLong: false }],
+  },
+};
+
 export default function Madd() {
   const [speaking, setSpeaking] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState(MADD_TYPES[0].id);
@@ -247,9 +322,11 @@ export default function Madd() {
 
           {/* Words with this madd */}
           <div>
-            <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-2">Words with {madd.name}</p>
+            <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-2">
+              Words with {madd.name}{LETTER_MADD_EXAMPLES[demoLetter.letter]?.[madd.id] ? ` — featuring ${demoLetter.name}` : ""}
+            </p>
             <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-2 gap-2">
-              {madd.words.map((w) => (
+              {(LETTER_MADD_EXAMPLES[demoLetter.letter]?.[madd.id] ?? madd.words).map((w) => (
                 <motion.button
                   key={w.arabic}
                   variants={item}
