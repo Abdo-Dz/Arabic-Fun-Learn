@@ -176,8 +176,8 @@ export default function Madd() {
           <p className={`text-xs font-extrabold uppercase tracking-wide ${madd.text} mb-2`}>
             Pick a letter — <span className="font-arabic" dir="rtl">{demoLetter.letter}</span> {demoLetter.name}
           </p>
-          <div className="overflow-x-auto pb-1">
-            <div className="flex gap-1.5 w-max" dir="rtl">
+          <div className="overflow-x-auto pb-1" dir="rtl">
+            <div className="flex gap-1.5 w-max">
               {ALL_LETTERS.map((l) => (
                 <button
                   key={l.letter}

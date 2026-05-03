@@ -197,16 +197,17 @@ export default function Harakat() {
 
   const handleSelectHaraka = (h: typeof HARAKAT[0]) => {
     setSelected(h);
-    // Speak the current letter + new haraka immediately
-    const combo = demoLetter.letter + h.symbol;
-    handleSpeak(combo, "demo");
+    // Speak the first example word for this haraka — isolated letter+diacritic
+    // can mis-fire in TTS (e.g. ا + tanwin says "alif" instead of "-an")
+    handleSpeak(h.words[0].arabic, "demo");
   };
 
   const handleSelectLetter = (l: typeof ALL_LETTERS[0]) => {
     setDemoLetter(l);
-    // Speak the new letter + current haraka immediately
-    const combo = l.letter + selected.symbol;
-    handleSpeak(combo, "demo");
+    // For the letter picker, use ب as a reliable TTS base when the selected
+    // letter is ا (Alef) since Alef+haraka is often mispronounced by TTS
+    const base = l.letter === "ا" ? "ب" : l.letter;
+    handleSpeak(base + selected.symbol, "demo");
   };
 
   return (
@@ -233,8 +234,8 @@ export default function Harakat() {
           <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-2">
             Pick a letter — <span className={selected.text}>currently: {demoLetter.name} ({demoLetter.letter})</span>
           </p>
-          <div className="overflow-x-auto pb-1">
-            <div className="flex gap-2 w-max" dir="rtl">
+          <div className="overflow-x-auto pb-1" dir="rtl">
+            <div className="flex gap-2 w-max">
               {ALL_LETTERS.map((l) => (
                 <button
                   key={l.letter}
@@ -350,7 +351,7 @@ export default function Harakat() {
         {/* Quick reference */}
         <div className="bg-muted/60 rounded-2xl p-4">
           <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-3">Quick Reference</p>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-1.5" dir="rtl">
             {HARAKAT.map((h) => (
               <button
                 key={h.id}

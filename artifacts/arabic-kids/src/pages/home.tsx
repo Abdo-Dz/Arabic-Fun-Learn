@@ -4,6 +4,7 @@ import {
   Star, Flame, BookOpen, Trophy, CreditCard, List, Hash,
   Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
   ArrowLeftRight, AlignLeft, Layers, Zap, Mic2, Waves, Link2,
+  Box, PawPrint,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -37,7 +38,9 @@ const TOOL_SECTIONS = [
       { href: "/words", label: "Words", sub: "6 categories", icon: BookMarked, gradient: "from-emerald-400 to-teal-600" },
       { href: "/numbers", label: "Numbers", sub: "١ to ١٠", icon: Hash, gradient: "from-teal-500 to-cyan-500" },
       { href: "/colors", label: "Colors", sub: "10 colors", icon: Palette, gradient: "from-pink-400 to-fuchsia-500" },
-      { href: "/shapes", label: "Shapes", sub: "9 shapes", icon: Shapes, gradient: "from-indigo-400 to-violet-500" },
+      { href: "/shapes", label: "2D Shapes", sub: "9 shapes", icon: Shapes, gradient: "from-indigo-400 to-violet-500" },
+      { href: "/shapes-3d", label: "3D Shapes", sub: "Cube, sphere…", icon: Box, gradient: "from-violet-500 to-indigo-600" },
+      { href: "/animals", label: "Animals", sub: "27 animals", icon: PawPrint, gradient: "from-green-500 to-emerald-600" },
       { href: "/opposites", label: "Opposites", sub: "12 word pairs", icon: ArrowLeftRight, gradient: "from-rose-400 to-pink-500" },
     ],
   },

@@ -23,6 +23,8 @@ import LetterForms from "@/pages/letter-forms";
 import Harakat from "@/pages/harakat";
 import Madd from "@/pages/madd";
 import Ligatures from "@/pages/ligatures";
+import Shapes3D from "@/pages/shapes-3d";
+import Animals from "@/pages/animals";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -87,6 +89,8 @@ function Layout() {
             <Route path="/harakat">{() => <AnimatedRoute component={Harakat} />}</Route>
             <Route path="/madd">{() => <AnimatedRoute component={Madd} />}</Route>
             <Route path="/ligatures">{() => <AnimatedRoute component={Ligatures} />}</Route>
+            <Route path="/shapes-3d">{() => <AnimatedRoute component={Shapes3D} />}</Route>
+            <Route path="/animals">{() => <AnimatedRoute component={Animals} />}</Route>
             <Route>{() => <AnimatedRoute component={NotFound} />}</Route>
           </Switch>
         </AnimatePresence>

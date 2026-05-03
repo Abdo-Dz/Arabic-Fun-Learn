@@ -138,7 +138,7 @@ export default function AlphabetReference() {
         )}
 
         {/* Letter grid */}
-        <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-4 sm:grid-cols-5 gap-3">
+        <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-4 sm:grid-cols-5 gap-3" dir="rtl">
           {filtered.map((l) => {
             const Illus = WORD_ILLUSTRATIONS[l.exampleWord];
             return (
