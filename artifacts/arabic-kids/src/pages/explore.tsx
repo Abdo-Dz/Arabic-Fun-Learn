@@ -5,7 +5,7 @@ import {
   Search, List, Layers, CreditCard, AlignLeft, Mic2, Waves, Link2,
   BookMarked, Hash, Palette, Shapes, Box, PawPrint, ArrowLeftRight,
   MessageCircle, CalendarDays, Zap, Trophy, BookOpen, Heart, UtensilsCrossed,
-  Gamepad2, Users, PenLine,
+  Gamepad2, Users, PenLine, SmilePlus, Shirt, Cloud, School,
 } from "lucide-react";
 
 const SECTIONS = [
@@ -51,6 +51,19 @@ const SECTIONS = [
       { href: "/food", label: "Food & Drinks", sub: "Fruits, meals & more", icon: UtensilsCrossed, gradient: "from-orange-400 to-amber-500" },
       { href: "/family", label: "Family", sub: "Family members", icon: Heart, gradient: "from-pink-500 to-rose-600" },
       { href: "/opposites", label: "Opposites", sub: "12 antonym pairs", icon: ArrowLeftRight, gradient: "from-rose-400 to-pink-500" },
+    ],
+  },
+  {
+    heading: "Everyday Life",
+    emoji: "🌍",
+    color: "text-sky-700",
+    bg: "bg-sky-50",
+    border: "border-sky-200",
+    tools: [
+      { href: "/emotions", label: "Emotions", sub: "14 feelings in Arabic", icon: SmilePlus, gradient: "from-amber-400 to-orange-500" },
+      { href: "/clothes", label: "Clothes", sub: "18 clothing items", icon: Shirt, gradient: "from-blue-500 to-indigo-500" },
+      { href: "/weather", label: "Weather", sub: "12 types + seasons", icon: Cloud, gradient: "from-sky-400 to-cyan-500" },
+      { href: "/classroom", label: "Classroom", sub: "20 school words", icon: School, gradient: "from-emerald-500 to-teal-500" },
     ],
   },
   {

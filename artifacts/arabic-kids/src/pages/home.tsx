@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import {
@@ -5,11 +6,53 @@ import {
   Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
   ArrowLeftRight, AlignLeft, Layers, Zap, Mic2, Waves, Link2,
   Box, PawPrint, Heart, UtensilsCrossed, Users, PenLine,
+  SmilePlus, Shirt, Cloud, School, Volume2,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
 import { ProgressBar } from "@/components/ProgressBar";
 import { LessonTypeIcon } from "@/components/LessonTypeIcon";
+import { speakArabic } from "@/lib/speech";
+
+const WOTD_POOL = [
+  { arabic: "شَمْس", romanized: "shams", english: "Sun", emoji: "☀️" },
+  { arabic: "قَمَر", romanized: "qamar", english: "Moon", emoji: "🌙" },
+  { arabic: "كِتَاب", romanized: "kitaab", english: "Book", emoji: "📚" },
+  { arabic: "بَيْت", romanized: "bayt", english: "House", emoji: "🏠" },
+  { arabic: "مَاء", romanized: "maa'", english: "Water", emoji: "💧" },
+  { arabic: "خُبْز", romanized: "khubz", english: "Bread", emoji: "🍞" },
+  { arabic: "سَمَاء", romanized: "samaa'", english: "Sky", emoji: "🌤️" },
+  { arabic: "نَجْمَة", romanized: "najma", english: "Star", emoji: "⭐" },
+  { arabic: "وَرْدَة", romanized: "warda", english: "Rose", emoji: "🌹" },
+  { arabic: "سَعِيد", romanized: "sa'eed", english: "Happy", emoji: "😊" },
+  { arabic: "جَمِيل", romanized: "jameel", english: "Beautiful", emoji: "✨" },
+  { arabic: "كَبِير", romanized: "kabeer", english: "Big", emoji: "🔵" },
+  { arabic: "صَغِير", romanized: "Sagheer", english: "Small", emoji: "🔹" },
+  { arabic: "مَدْرَسَة", romanized: "madrasa", english: "School", emoji: "🏫" },
+  { arabic: "صَدِيق", romanized: "Sadeeq", english: "Friend", emoji: "🤝" },
+  { arabic: "وَلَد", romanized: "walad", english: "Boy", emoji: "👦" },
+  { arabic: "بِنْت", romanized: "bint", english: "Girl", emoji: "👧" },
+  { arabic: "أُمّ", romanized: "'umm", english: "Mother", emoji: "👩" },
+  { arabic: "أَب", romanized: "'ab", english: "Father", emoji: "👨" },
+  { arabic: "قِطَّة", romanized: "qiTTa", english: "Cat", emoji: "🐱" },
+  { arabic: "كَلْب", romanized: "kalb", english: "Dog", emoji: "🐶" },
+  { arabic: "سَمَكَة", romanized: "samaka", english: "Fish", emoji: "🐟" },
+  { arabic: "تُفَّاحَة", romanized: "tuffaaHa", english: "Apple", emoji: "🍎" },
+  { arabic: "مَوْزَة", romanized: "mawza", english: "Banana", emoji: "🍌" },
+  { arabic: "شَجَرَة", romanized: "shajara", english: "Tree", emoji: "🌳" },
+  { arabic: "زَهْرَة", romanized: "zahra", english: "Flower", emoji: "🌸" },
+  { arabic: "لَوْن", romanized: "lawn", english: "Color", emoji: "🎨" },
+  { arabic: "يَوْم", romanized: "yawm", english: "Day", emoji: "📅" },
+  { arabic: "لَيْل", romanized: "layl", english: "Night", emoji: "🌃" },
+  { arabic: "صَبَاح", romanized: "Sabaah", english: "Morning", emoji: "🌅" },
+];
+
+function getDayWord() {
+  const start = new Date(2024, 0, 1).getTime();
+  const today = new Date().setHours(0, 0, 0, 0);
+  const dayIndex = Math.floor((today - start) / 86400000);
+  return WOTD_POOL[dayIndex % WOTD_POOL.length];
+}
 
 const TOOL_SECTIONS = [
   {
@@ -48,6 +91,16 @@ const TOOL_SECTIONS = [
     ],
   },
   {
+    heading: "Everyday Life",
+    color: "text-sky-600",
+    tools: [
+      { href: "/emotions", label: "Emotions", sub: "Feelings in Arabic", icon: SmilePlus, gradient: "from-amber-400 to-orange-500" },
+      { href: "/clothes", label: "Clothes", sub: "18 clothing items", icon: Shirt, gradient: "from-blue-500 to-indigo-500" },
+      { href: "/weather", label: "Weather", sub: "Sun, rain, snow…", icon: Cloud, gradient: "from-sky-400 to-cyan-500" },
+      { href: "/classroom", label: "Classroom", sub: "School words", icon: School, gradient: "from-emerald-500 to-teal-500" },
+    ],
+  },
+  {
     heading: "Language & Culture",
     color: "text-amber-600",
     tools: [
@@ -71,9 +124,17 @@ const TOOL_SECTIONS = [
 export default function Home() {
   const { data: progress, isLoading: progressLoading } = useGetProgress();
   const { data: lessons, isLoading: lessonsLoading } = useGetLessons();
+  const [wotdSpeaking, setWotdSpeaking] = useState(false);
 
   const totalLessons = lessons?.length ?? 16;
   const completedLessons = lessons?.filter((l) => l.completed).length ?? 0;
+  const wotd = getDayWord();
+
+  const handleWotdSpeak = () => {
+    setWotdSpeaking(true);
+    speakArabic(wotd.arabic);
+    setTimeout(() => setWotdSpeaking(false), 2000);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -131,6 +192,30 @@ export default function Home() {
             label={`${completedLessons} of ${totalLessons} lessons complete`}
             color="bg-white/80"
           />
+        </motion.div>
+
+        {/* Word of the Day */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="mb-5 bg-gradient-to-r from-violet-50 to-purple-50 border-2 border-violet-200 rounded-2xl p-4 flex items-center gap-4"
+        >
+          <div className="flex-shrink-0 text-center">
+            <div className="text-xs font-extrabold text-violet-500 uppercase tracking-wider mb-1">Word of<br/>the Day</div>
+            <span className="text-3xl">{wotd.emoji}</span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-arabic text-2xl font-black text-violet-700 leading-tight" dir="rtl">{wotd.arabic}</p>
+            <p className="text-xs text-muted-foreground italic">{wotd.romanized}</p>
+            <p className="text-base font-extrabold text-foreground">{wotd.english}</p>
+          </div>
+          <button
+            onClick={handleWotdSpeak}
+            className="flex-shrink-0 p-3 bg-violet-500 hover:bg-violet-600 rounded-xl text-white transition-all active:scale-90"
+          >
+            <Volume2 size={18} className={wotdSpeaking ? "animate-pulse" : ""} />
+          </button>
         </motion.div>
 
         {/* Quick start: Quiz banner */}

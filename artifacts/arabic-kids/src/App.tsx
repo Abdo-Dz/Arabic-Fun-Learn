@@ -32,6 +32,10 @@ import Family from "@/pages/family";
 import Memory from "@/pages/memory";
 import Pronouns from "@/pages/pronouns";
 import Verbs from "@/pages/verbs";
+import Emotions from "@/pages/emotions";
+import Clothes from "@/pages/clothes";
+import Weather from "@/pages/weather";
+import Classroom from "@/pages/classroom";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -105,6 +109,10 @@ function Layout() {
             <Route path="/memory">{() => <AnimatedRoute component={Memory} />}</Route>
             <Route path="/pronouns">{() => <AnimatedRoute component={Pronouns} />}</Route>
             <Route path="/verbs">{() => <AnimatedRoute component={Verbs} />}</Route>
+            <Route path="/emotions">{() => <AnimatedRoute component={Emotions} />}</Route>
+            <Route path="/clothes">{() => <AnimatedRoute component={Clothes} />}</Route>
+            <Route path="/weather">{() => <AnimatedRoute component={Weather} />}</Route>
+            <Route path="/classroom">{() => <AnimatedRoute component={Classroom} />}</Route>
             <Route>{() => <AnimatedRoute component={NotFound} />}</Route>
           </Switch>
         </AnimatePresence>
