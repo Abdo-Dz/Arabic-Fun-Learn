@@ -1,7 +1,9 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { BottomNav } from "@/components/BottomNav";
 import Home from "@/pages/home";
 import Lessons from "@/pages/lessons";
 import LessonPlayer from "@/pages/lesson-player";
@@ -16,6 +18,8 @@ import Days from "@/pages/days";
 import Shapes from "@/pages/shapes";
 import Opposites from "@/pages/opposites";
 import Sentences from "@/pages/sentences";
+import Quiz from "@/pages/quiz";
+import LetterForms from "@/pages/letter-forms";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -24,27 +28,65 @@ const queryClient = new QueryClient({
   },
 });
 
-function Router() {
+const pageVariants = {
+  initial: { opacity: 0, y: 10 },
+  in: { opacity: 1, y: 0 },
+  out: { opacity: 0, y: -10 },
+};
+const pageTransition = { duration: 0.2 };
+
+function AnimatedRoute({ component: Component }: { component: React.ComponentType<any> }) {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/lessons" component={Lessons} />
-      <Route path="/lessons/:lessonId">
-        {(params) => <LessonPlayer lessonId={params.lessonId} />}
-      </Route>
-      <Route path="/stats" component={Stats} />
-      <Route path="/alphabet" component={AlphabetReference} />
-      <Route path="/flashcards" component={Flashcards} />
-      <Route path="/numbers" component={Numbers} />
-      <Route path="/colors" component={Colors} />
-      <Route path="/phrases" component={Phrases} />
-      <Route path="/words" component={Words} />
-      <Route path="/days" component={Days} />
-      <Route path="/shapes" component={Shapes} />
-      <Route path="/opposites" component={Opposites} />
-      <Route path="/sentences" component={Sentences} />
-      <Route component={NotFound} />
-    </Switch>
+    <motion.div
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+      transition={pageTransition}
+      className="min-h-screen"
+    >
+      <Component />
+    </motion.div>
+  );
+}
+
+function Layout() {
+  const [location] = useLocation();
+  const hideNav = location.startsWith("/lessons/");
+
+  return (
+    <>
+      <div className={hideNav ? "" : "pb-16"}>
+        <AnimatePresence mode="wait">
+          <Switch key={location}>
+            <Route path="/">{() => <AnimatedRoute component={Home} />}</Route>
+            <Route path="/lessons">{() => <AnimatedRoute component={Lessons} />}</Route>
+            <Route path="/lessons/:lessonId">
+              {(params) => (
+                <motion.div initial="initial" animate="in" exit="out" variants={pageVariants} transition={pageTransition}>
+                  <LessonPlayer lessonId={params.lessonId} />
+                </motion.div>
+              )}
+            </Route>
+            <Route path="/stats">{() => <AnimatedRoute component={Stats} />}</Route>
+            <Route path="/alphabet">{() => <AnimatedRoute component={AlphabetReference} />}</Route>
+            <Route path="/letter-forms">{() => <AnimatedRoute component={LetterForms} />}</Route>
+            <Route path="/flashcards">{() => <AnimatedRoute component={Flashcards} />}</Route>
+            <Route path="/numbers">{() => <AnimatedRoute component={Numbers} />}</Route>
+            <Route path="/colors">{() => <AnimatedRoute component={Colors} />}</Route>
+            <Route path="/phrases">{() => <AnimatedRoute component={Phrases} />}</Route>
+            <Route path="/words">{() => <AnimatedRoute component={Words} />}</Route>
+            <Route path="/days">{() => <AnimatedRoute component={Days} />}</Route>
+            <Route path="/shapes">{() => <AnimatedRoute component={Shapes} />}</Route>
+            <Route path="/opposites">{() => <AnimatedRoute component={Opposites} />}</Route>
+            <Route path="/sentences">{() => <AnimatedRoute component={Sentences} />}</Route>
+            <Route path="/quiz">{() => <AnimatedRoute component={Quiz} />}</Route>
+            <Route>{() => <AnimatedRoute component={NotFound} />}</Route>
+          </Switch>
+        </AnimatePresence>
+      </div>
+      {!hideNav && <BottomNav />}
+    </>
   );
 }
 
@@ -53,7 +95,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
+          <Layout />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

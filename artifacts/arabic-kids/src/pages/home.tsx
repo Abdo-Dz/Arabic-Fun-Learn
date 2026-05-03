@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   Star, Flame, BookOpen, Trophy, CreditCard, List, Hash,
   Palette, MessageCircle, BookMarked, CalendarDays, Shapes,
-  ArrowLeftRight, AlignLeft,
+  ArrowLeftRight, AlignLeft, Layers, Zap,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -13,14 +13,17 @@ import { LessonTypeIcon } from "@/components/LessonTypeIcon";
 const TOOL_SECTIONS = [
   {
     heading: "Letters & Reading",
+    color: "text-violet-600",
     tools: [
       { href: "/alphabet", label: "Alphabet", sub: "All 28 letters", icon: List, gradient: "from-violet-500 to-purple-600" },
+      { href: "/letter-forms", label: "Letter Forms", sub: "4 shapes each", icon: Layers, gradient: "from-fuchsia-500 to-violet-600" },
       { href: "/flashcards", label: "Flashcards", sub: "Flip & study", icon: CreditCard, gradient: "from-orange-400 to-rose-500" },
       { href: "/sentences", label: "Sentences", sub: "Word by word", icon: AlignLeft, gradient: "from-sky-500 to-blue-600" },
     ],
   },
   {
     heading: "Vocabulary",
+    color: "text-emerald-600",
     tools: [
       { href: "/words", label: "Words", sub: "6 categories", icon: BookMarked, gradient: "from-emerald-400 to-teal-600" },
       { href: "/numbers", label: "Numbers", sub: "١ to ١٠", icon: Hash, gradient: "from-teal-500 to-cyan-500" },
@@ -31,10 +34,18 @@ const TOOL_SECTIONS = [
   },
   {
     heading: "Language & Culture",
+    color: "text-amber-600",
     tools: [
       { href: "/phrases", label: "Phrases", sub: "Greetings & more", icon: MessageCircle, gradient: "from-amber-400 to-orange-500" },
       { href: "/days", label: "Days & Time", sub: "Days & months", icon: CalendarDays, gradient: "from-blue-400 to-indigo-500" },
-      { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-yellow-400 to-amber-500" },
+    ],
+  },
+  {
+    heading: "Practice & Progress",
+    color: "text-yellow-600",
+    tools: [
+      { href: "/quiz", label: "Quiz", sub: "Test your knowledge", icon: Zap, gradient: "from-yellow-400 to-amber-500" },
+      { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-orange-400 to-rose-500" },
     ],
   },
 ];
@@ -70,7 +81,7 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="max-w-2xl mx-auto px-4 pb-10">
+      <div className="max-w-2xl mx-auto px-4 pb-6">
         {/* Hero */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -104,10 +115,30 @@ export default function Home() {
           />
         </motion.div>
 
+        {/* Quick start: Quiz banner */}
+        <Link href="/quiz">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.15 }}
+            whileTap={{ scale: 0.97 }}
+            className="mb-6 bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl p-4 flex items-center gap-4 cursor-pointer shadow-sm"
+          >
+            <div className="bg-white/20 rounded-2xl p-3">
+              <Zap size={26} className="text-white fill-white" />
+            </div>
+            <div className="flex-1">
+              <p className="font-black text-white text-lg leading-tight">Ready to test yourself?</p>
+              <p className="text-white/80 text-sm">Take a 10-question quiz on letters & vocabulary</p>
+            </div>
+            <span className="text-white text-xl">→</span>
+          </motion.div>
+        </Link>
+
         {/* Tool sections */}
         {TOOL_SECTIONS.map((section, si) => (
           <div key={section.heading} className="mb-6">
-            <h2 className="text-base font-extrabold text-foreground mb-3 flex items-center gap-2">
+            <h2 className={`text-sm font-extrabold uppercase tracking-wide mb-3 ${section.color}`}>
               {section.heading}
             </h2>
             <div className="grid grid-cols-4 gap-2.5">
@@ -118,7 +149,7 @@ export default function Home() {
                     <motion.div
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: (si * 5 + i) * 0.04 }}
+                      transition={{ delay: (si * 5 + i) * 0.03 }}
                       whileTap={{ scale: 0.93 }}
                       className={`bg-gradient-to-br ${t.gradient} rounded-2xl p-2.5 flex flex-col items-center gap-1.5 cursor-pointer shadow-sm`}
                     >
@@ -137,7 +168,7 @@ export default function Home() {
 
         {/* Lessons section */}
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-extrabold text-foreground">Lessons</h2>
+          <h2 className="text-sm font-extrabold uppercase tracking-wide text-blue-600">Lessons</h2>
           <Link href="/lessons">
             <span className="text-sm text-primary font-bold">See all</span>
           </Link>
@@ -154,7 +185,7 @@ export default function Home() {
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
             initial="hidden"
             animate="show"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
           >
             {(lessons ?? []).slice(0, 6).map((lesson) => (
               <motion.div
@@ -164,9 +195,7 @@ export default function Home() {
                 <Link href={`/lessons/${lesson.id}`}>
                   <div
                     className={`rounded-2xl border-2 bg-card p-4 flex flex-col gap-2 cursor-pointer transition-all active:scale-95 hover:shadow-md ${
-                      lesson.locked
-                        ? "opacity-50 pointer-events-none border-dashed"
-                        : "border-border hover:border-primary/40"
+                      lesson.locked ? "opacity-50 pointer-events-none border-dashed" : "border-border hover:border-primary/40"
                     }`}
                   >
                     <div className="flex items-start justify-between">
@@ -179,7 +208,7 @@ export default function Home() {
                     <div className="flex items-center justify-between">
                       <StarRating stars={lesson.starsEarned ?? 0} size="sm" />
                       {lesson.completed && (
-                        <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Done</span>
+                        <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Done ✓</span>
                       )}
                     </div>
                   </div>
@@ -191,7 +220,7 @@ export default function Home() {
 
         <Link href="/lessons">
           <div className="mt-4 bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:bg-primary/20 transition-colors">
-            <BookOpen size={24} className="text-primary" />
+            <BookOpen size={22} className="text-primary" />
             <div>
               <p className="font-bold text-foreground text-sm">View All {totalLessons} Lessons</p>
               <p className="text-xs text-muted-foreground">Alphabet + matching, quiz, listening & tracing games</p>
