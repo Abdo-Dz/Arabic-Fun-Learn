@@ -9,16 +9,13 @@ const HARAKAT = [
     id: "fatha",
     name: "Fatha",
     nameAr: "فَتْحَة",
-    symbol: "َ",
+    symbol: "\u064E",
     sound: 'Short "a"',
     soundEx: "like 'a' in 'cat'",
     color: "from-blue-400 to-blue-600",
     bg: "bg-blue-50",
     border: "border-blue-200",
     text: "text-blue-800",
-    emoji: "🔵",
-    onLetter: "بَ",
-    speak: "بَ",
     description: 'A small diagonal stroke above the letter. Makes a short "a" sound.',
     words: [
       { arabic: "كَتَبَ", romanized: "kataba", meaning: "He wrote" },
@@ -30,16 +27,13 @@ const HARAKAT = [
     id: "kasra",
     name: "Kasra",
     nameAr: "كَسْرَة",
-    symbol: "ِ",
+    symbol: "\u0650",
     sound: 'Short "i"',
     soundEx: "like 'i' in 'sit'",
     color: "from-rose-400 to-rose-600",
     bg: "bg-rose-50",
     border: "border-rose-200",
     text: "text-rose-800",
-    emoji: "🔴",
-    onLetter: "بِ",
-    speak: "بِ",
     description: 'A small diagonal stroke below the letter. Makes a short "i" sound.',
     words: [
       { arabic: "كِتَاب", romanized: "kitaab", meaning: "Book" },
@@ -51,16 +45,13 @@ const HARAKAT = [
     id: "damma",
     name: "Damma",
     nameAr: "ضَمَّة",
-    symbol: "ُ",
+    symbol: "\u064F",
     sound: 'Short "u"',
     soundEx: "like 'oo' in 'book'",
     color: "from-amber-400 to-amber-600",
     bg: "bg-amber-50",
     border: "border-amber-200",
     text: "text-amber-800",
-    emoji: "🟡",
-    onLetter: "بُ",
-    speak: "بُ",
     description: 'A small curl above the letter (like a tiny و). Makes a short "u" sound.',
     words: [
       { arabic: "كُتُب", romanized: "kutub", meaning: "Books" },
@@ -72,16 +63,13 @@ const HARAKAT = [
     id: "sukun",
     name: "Sukun",
     nameAr: "سُكُون",
-    symbol: "ْ",
+    symbol: "\u0652",
     sound: "No vowel (silent)",
     soundEx: "the letter sound stops here",
     color: "from-gray-400 to-gray-600",
     bg: "bg-gray-50",
     border: "border-gray-200",
     text: "text-gray-700",
-    emoji: "⚪",
-    onLetter: "بْ",
-    speak: "بْ",
     description: "A small circle above the letter. Means the letter has no vowel — it's a 'closed' consonant.",
     words: [
       { arabic: "بَيْت", romanized: "bayt", meaning: "House" },
@@ -93,16 +81,13 @@ const HARAKAT = [
     id: "shadda",
     name: "Shadda",
     nameAr: "شَدَّة",
-    symbol: "ّ",
+    symbol: "\u0651",
     sound: "Letter is doubled",
     soundEx: "hold the consonant twice as long",
     color: "from-violet-500 to-violet-700",
     bg: "bg-violet-50",
     border: "border-violet-200",
     text: "text-violet-800",
-    emoji: "🟣",
-    onLetter: "بّ",
-    speak: "بّ",
     description: "Looks like a small 'w' above the letter. It doubles the consonant — you say it twice!",
     words: [
       { arabic: "مُدَرِّس", romanized: "mudarris", meaning: "Teacher" },
@@ -114,17 +99,14 @@ const HARAKAT = [
     id: "tanwin-fath",
     name: "Tanwin Fath",
     nameAr: "تَنْوِين بِالفَتْح",
-    symbol: "ً",
+    symbol: "\u064B",
     sound: '"an" ending',
     soundEx: "adds '-an' to the end",
     color: "from-teal-400 to-teal-600",
     bg: "bg-teal-50",
     border: "border-teal-200",
     text: "text-teal-800",
-    emoji: "🟢",
-    onLetter: "بً",
-    speak: "بً",
-    description: 'Two fathas on the last letter of a word add an "an" sound at the end (indefinite accusative).',
+    description: 'Two fathas on the last letter of a word add an "an" sound at the end.',
     words: [
       { arabic: "كِتَابًا", romanized: "kitaaban", meaning: "A book (as object)" },
       { arabic: "بَيْتًا", romanized: "baytan", meaning: "A house (as object)" },
@@ -135,17 +117,14 @@ const HARAKAT = [
     id: "tanwin-kasr",
     name: "Tanwin Kasr",
     nameAr: "تَنْوِين بِالكَسْر",
-    symbol: "ٍ",
+    symbol: "\u064D",
     sound: '"in" ending',
     soundEx: "adds '-in' to the end",
     color: "from-pink-400 to-pink-600",
     bg: "bg-pink-50",
     border: "border-pink-200",
     text: "text-pink-800",
-    emoji: "🌸",
-    onLetter: "بٍ",
-    speak: "بٍ",
-    description: 'Two kasras on the last letter add an "in" sound at the end (indefinite genitive).',
+    description: 'Two kasras on the last letter add an "in" sound at the end.',
     words: [
       { arabic: "كِتَابٍ", romanized: "kitaabin", meaning: "Of a book" },
       { arabic: "بَيْتٍ", romanized: "baytin", meaning: "Of a house" },
@@ -156,17 +135,14 @@ const HARAKAT = [
     id: "tanwin-damm",
     name: "Tanwin Damm",
     nameAr: "تَنْوِين بِالضَّمّ",
-    symbol: "ٌ",
+    symbol: "\u064C",
     sound: '"un" ending',
     soundEx: "adds '-un' to the end",
     color: "from-orange-400 to-orange-600",
     bg: "bg-orange-50",
     border: "border-orange-200",
     text: "text-orange-800",
-    emoji: "🟠",
-    onLetter: "بٌ",
-    speak: "بٌ",
-    description: 'Two dammas on the last letter add an "un" sound at the end (indefinite nominative).',
+    description: 'Two dammas on the last letter add an "un" sound at the end.',
     words: [
       { arabic: "كِتَابٌ", romanized: "kitaabun", meaning: "A book (as subject)" },
       { arabic: "بَيْتٌ", romanized: "baytun", meaning: "A house (as subject)" },
@@ -175,25 +151,63 @@ const HARAKAT = [
   },
 ];
 
-const DEMO_LETTERS = [
+const ALL_LETTERS = [
+  { letter: "ا", name: "Alef" },
   { letter: "ب", name: "Ba" },
-  { letter: "م", name: "Meem" },
+  { letter: "ت", name: "Ta" },
+  { letter: "ث", name: "Tha" },
+  { letter: "ج", name: "Jim" },
+  { letter: "ح", name: "Ha" },
+  { letter: "خ", name: "Kha" },
+  { letter: "د", name: "Dal" },
+  { letter: "ذ", name: "Dhal" },
+  { letter: "ر", name: "Ra" },
+  { letter: "ز", name: "Zay" },
   { letter: "س", name: "Seen" },
+  { letter: "ش", name: "Sheen" },
+  { letter: "ص", name: "Sad" },
+  { letter: "ض", name: "Dad" },
+  { letter: "ط", name: "Ta'" },
+  { letter: "ظ", name: "Dha'" },
+  { letter: "ع", name: "Ain" },
+  { letter: "غ", name: "Ghain" },
+  { letter: "ف", name: "Fa" },
+  { letter: "ق", name: "Qaf" },
   { letter: "ك", name: "Kaf" },
+  { letter: "ل", name: "Lam" },
+  { letter: "م", name: "Meem" },
+  { letter: "ن", name: "Nun" },
+  { letter: "ه", name: "Ha'" },
+  { letter: "و", name: "Waw" },
+  { letter: "ي", name: "Ya" },
 ];
 
 export default function Harakat() {
   const [selected, setSelected] = useState<typeof HARAKAT[0]>(HARAKAT[0]);
-  const [demoLetter, setDemoLetter] = useState(DEMO_LETTERS[0]);
+  const [demoLetter, setDemoLetter] = useState(ALL_LETTERS[1]); // start on Ba
   const [speaking, setSpeaking] = useState<string | null>(null);
 
   const handleSpeak = (text: string, id: string) => {
     setSpeaking(id);
     speakArabic(text);
-    setTimeout(() => setSpeaking(null), 1400);
+    setTimeout(() => setSpeaking(null), 1500);
   };
 
   const demoText = demoLetter.letter + selected.symbol;
+
+  const handleSelectHaraka = (h: typeof HARAKAT[0]) => {
+    setSelected(h);
+    // Speak the current letter + new haraka immediately
+    const combo = demoLetter.letter + h.symbol;
+    handleSpeak(combo, "demo");
+  };
+
+  const handleSelectLetter = (l: typeof ALL_LETTERS[0]) => {
+    setDemoLetter(l);
+    // Speak the new letter + current haraka immediately
+    const combo = l.letter + selected.symbol;
+    handleSpeak(combo, "demo");
+  };
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -203,7 +217,7 @@ export default function Harakat() {
         </Link>
         <div>
           <h1 className="text-xl font-extrabold">Harakat — Vowel Marks</h1>
-          <p className="text-xs text-muted-foreground">الحَرَكَات • Tap each mark to explore it</p>
+          <p className="text-xs text-muted-foreground">الحَرَكَات • Tap any letter or mark to hear it</p>
         </div>
       </header>
 
@@ -211,24 +225,64 @@ export default function Harakat() {
         {/* Intro */}
         <div className="bg-gradient-to-br from-primary/10 to-teal-50 border border-primary/20 rounded-2xl p-4">
           <p className="font-bold text-sm text-foreground mb-1">What are Harakat?</p>
-          <p className="text-xs text-muted-foreground leading-relaxed">Harakat (الحَرَكَات) are small symbols written above or below Arabic letters to show how to pronounce the vowels. Most Arabic books for beginners — and the Quran — use them to help with reading. Tap any mark below to learn about it!</p>
+          <p className="text-xs text-muted-foreground leading-relaxed">Harakat (الحَرَكَات) are small symbols written above or below Arabic letters to show how to pronounce the vowels. Pick any letter below, then tap a vowel mark to hear exactly how that combination sounds!</p>
         </div>
 
-        {/* Mark selector */}
-        <div className="grid grid-cols-4 gap-2">
-          {HARAKAT.map((h) => (
-            <button
-              key={h.id}
-              onClick={() => setSelected(h)}
-              className={`rounded-2xl p-3 flex flex-col items-center gap-1 border-2 transition-all cursor-pointer ${selected.id === h.id ? `bg-gradient-to-br ${h.color} text-white border-transparent shadow-md` : `${h.bg} ${h.border} hover:shadow-sm`}`}
-            >
-              <span className="font-arabic text-2xl font-black" dir="rtl">ب{h.symbol}</span>
-              <span className={`text-[10px] font-bold ${selected.id === h.id ? "text-white/80" : "text-muted-foreground"}`}>{h.name}</span>
-            </button>
-          ))}
+        {/* === LETTER PICKER — all 28 === */}
+        <div>
+          <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-2">
+            Pick a letter — <span className={selected.text}>currently: {demoLetter.name} ({demoLetter.letter})</span>
+          </p>
+          <div className="overflow-x-auto pb-1">
+            <div className="flex gap-2 w-max" dir="rtl">
+              {ALL_LETTERS.map((l) => (
+                <button
+                  key={l.letter}
+                  onClick={() => handleSelectLetter(l)}
+                  title={l.name}
+                  className={`font-arabic text-xl font-bold w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-all ${
+                    demoLetter.letter === l.letter
+                      ? `bg-gradient-to-br ${selected.color} text-white shadow-md scale-110`
+                      : "bg-muted hover:bg-muted/70 text-foreground"
+                  }`}
+                >
+                  {l.letter}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Detail panel */}
+        {/* === HARAKA SELECTOR — 8 marks, tap = select + speak === */}
+        <div>
+          <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-2">Pick a vowel mark</p>
+          <div className="grid grid-cols-4 gap-2">
+            {HARAKAT.map((h) => (
+              <button
+                key={h.id}
+                onClick={() => handleSelectHaraka(h)}
+                className={`rounded-2xl p-3 flex flex-col items-center gap-1 border-2 transition-all cursor-pointer active:scale-95 ${
+                  selected.id === h.id
+                    ? `bg-gradient-to-br ${h.color} text-white border-transparent shadow-md`
+                    : `${h.bg} ${h.border} hover:shadow-sm`
+                }`}
+              >
+                <span className="font-arabic text-2xl font-black" dir="rtl">
+                  {demoLetter.letter}{h.symbol}
+                </span>
+                <span className={`text-[10px] font-bold leading-tight text-center ${selected.id === h.id ? "text-white/90" : "text-muted-foreground"}`}>
+                  {h.name}
+                </span>
+                <Volume2
+                  size={11}
+                  className={selected.id === h.id && speaking === "demo" ? "text-white animate-pulse" : selected.id === h.id ? "text-white/60" : "text-muted-foreground/40"}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* === DETAIL PANEL === */}
         <AnimatePresence mode="wait">
           <motion.div
             key={selected.id}
@@ -238,40 +292,33 @@ export default function Harakat() {
             transition={{ duration: 0.2 }}
             className={`${selected.bg} border-2 ${selected.border} rounded-3xl p-5 space-y-4`}
           >
-            <div className="flex items-center gap-4">
-              {/* Big demo */}
-              <div className="flex-1 flex flex-col items-center gap-2">
+            <div className="flex items-start gap-4">
+              {/* Big interactive demo */}
+              <div className="flex flex-col items-center gap-3">
                 <button
                   onClick={() => handleSpeak(demoText, "demo")}
                   className="flex flex-col items-center gap-1 group"
                 >
-                  <div className="h-24 flex items-center justify-center">
-                    <span className={`font-arabic text-8xl font-black ${selected.text}`} dir="rtl">{demoLetter.letter}{selected.symbol}</span>
+                  <div className={`w-28 h-28 rounded-2xl flex items-center justify-center bg-gradient-to-br ${selected.color} shadow-lg`}>
+                    <span className="font-arabic text-7xl font-black text-white drop-shadow" dir="rtl">
+                      {demoLetter.letter}{selected.symbol}
+                    </span>
                   </div>
-                  <span className={`text-xs font-semibold ${selected.text} opacity-60 group-hover:opacity-100 transition-opacity`}>
+                  <span className={`text-xs font-bold ${selected.text} opacity-70 group-hover:opacity-100 transition-opacity`}>
                     {speaking === "demo" ? "🔊 Speaking…" : "Tap to hear →"}
                   </span>
                 </button>
-                {/* Letter picker */}
-                <div className="flex gap-1.5">
-                  {DEMO_LETTERS.map((l) => (
-                    <button
-                      key={l.letter}
-                      onClick={() => setDemoLetter(l)}
-                      className={`font-arabic text-lg font-bold px-2.5 py-1 rounded-xl transition-all ${demoLetter.letter === l.letter ? `bg-gradient-to-br ${selected.color} text-white` : "bg-white/60 text-foreground hover:bg-white"}`}
-                    >
-                      {l.letter}
-                    </button>
-                  ))}
-                </div>
+                <p className={`text-xs font-semibold ${selected.text} text-center`}>
+                  {demoLetter.name} + {selected.name}
+                </p>
               </div>
 
-              <div className="flex-1 space-y-1.5">
+              <div className="flex-1 space-y-1.5 pt-1">
                 <p className={`text-2xl font-black ${selected.text}`}>{selected.name}</p>
-                <p className={`font-arabic text-lg ${selected.text}`} dir="rtl">{selected.nameAr}</p>
+                <p className={`font-arabic text-base ${selected.text}`} dir="rtl">{selected.nameAr}</p>
                 <div className={`inline-block px-2 py-1 rounded-lg bg-white/60 text-xs font-bold ${selected.text}`}>{selected.sound}</div>
                 <p className={`text-xs ${selected.text} opacity-80`}>{selected.soundEx}</p>
-                <p className="text-xs text-muted-foreground mt-2">{selected.description}</p>
+                <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{selected.description}</p>
               </div>
             </div>
 
@@ -283,7 +330,7 @@ export default function Harakat() {
                   <button
                     key={w.arabic}
                     onClick={() => handleSpeak(w.arabic, w.arabic)}
-                    className="w-full flex items-center gap-3 bg-white/70 border border-white rounded-2xl px-4 py-3 hover:bg-white transition-all cursor-pointer text-left"
+                    className="w-full flex items-center gap-3 bg-white/70 border border-white rounded-2xl px-4 py-3 hover:bg-white transition-all cursor-pointer text-left active:scale-[0.98]"
                   >
                     <div className="flex-1 text-right">
                       <span className={`font-arabic text-2xl font-bold ${selected.text}`} dir="rtl">{w.arabic}</span>
@@ -303,13 +350,19 @@ export default function Harakat() {
         {/* Quick reference */}
         <div className="bg-muted/60 rounded-2xl p-4">
           <p className="text-xs font-extrabold text-muted-foreground uppercase tracking-wide mb-3">Quick Reference</p>
-          <div className="space-y-1.5">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
             {HARAKAT.map((h) => (
-              <div key={h.id} className="flex items-center gap-3">
-                <span className="font-arabic text-xl font-bold text-foreground w-10 text-center" dir="rtl">ب{h.symbol}</span>
-                <span className="text-sm font-bold text-foreground w-28 shrink-0">{h.name}</span>
-                <span className="text-xs text-muted-foreground">{h.sound}</span>
-              </div>
+              <button
+                key={h.id}
+                onClick={() => handleSelectHaraka(h)}
+                className="flex items-center gap-2 text-left hover:opacity-80 transition-opacity"
+              >
+                <span className={`font-arabic text-xl font-bold w-10 text-center ${h.text}`} dir="rtl">{demoLetter.letter}{h.symbol}</span>
+                <div>
+                  <span className="text-sm font-bold text-foreground">{h.name}</span>
+                  <span className="text-xs text-muted-foreground block">{h.sound}</span>
+                </div>
+              </button>
             ))}
           </div>
         </div>
