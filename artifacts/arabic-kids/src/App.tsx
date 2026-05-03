@@ -8,14 +8,14 @@ import LessonPlayer from "@/pages/lesson-player";
 import Stats from "@/pages/stats";
 import AlphabetReference from "@/pages/alphabet-reference";
 import Flashcards from "@/pages/flashcards";
+import Numbers from "@/pages/numbers";
+import Colors from "@/pages/colors";
+import Phrases from "@/pages/phrases";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: {
-      retry: 1,
-      staleTime: 30_000,
-    },
+    queries: { retry: 1, staleTime: 30_000 },
   },
 });
 
@@ -30,6 +30,9 @@ function Router() {
       <Route path="/stats" component={Stats} />
       <Route path="/alphabet" component={AlphabetReference} />
       <Route path="/flashcards" component={Flashcards} />
+      <Route path="/numbers" component={Numbers} />
+      <Route path="/colors" component={Colors} />
+      <Route path="/phrases" component={Phrases} />
       <Route component={NotFound} />
     </Switch>
   );

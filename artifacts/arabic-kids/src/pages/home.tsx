@@ -1,25 +1,31 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Star, Flame, BookOpen, Trophy, CreditCard, List } from "lucide-react";
+import { Star, Flame, BookOpen, Trophy, CreditCard, List, Hash, Palette, MessageCircle } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
 import { ProgressBar } from "@/components/ProgressBar";
 import { LessonTypeIcon } from "@/components/LessonTypeIcon";
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 const item = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
 };
 
+const TOOLS = [
+  { href: "/alphabet", label: "Alphabet", sub: "All 28 letters", icon: List, gradient: "from-violet-500 to-purple-600" },
+  { href: "/flashcards", label: "Flashcards", sub: "Flip & study", icon: CreditCard, gradient: "from-orange-400 to-rose-500" },
+  { href: "/numbers", label: "Numbers", sub: "١ to ١٠", icon: Hash, gradient: "from-teal-500 to-cyan-500" },
+  { href: "/colors", label: "Colors", sub: "10 colors", icon: Palette, gradient: "from-pink-400 to-fuchsia-500" },
+  { href: "/phrases", label: "Phrases", sub: "Greetings & more", icon: MessageCircle, gradient: "from-amber-400 to-orange-500" },
+  { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-yellow-400 to-amber-500" },
+];
+
 export default function Home() {
   const { data: progress, isLoading: progressLoading } = useGetProgress();
   const { data: lessons, isLoading: lessonsLoading } = useGetLessons();
 
-  const totalLessons = lessons?.length ?? 10;
+  const totalLessons = lessons?.length ?? 16;
   const completedLessons = lessons?.filter((l) => l.completed).length ?? 0;
 
   return (
@@ -31,23 +37,23 @@ export default function Home() {
           <span className="text-xl font-extrabold text-foreground tracking-tight">للأطفال</span>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/stats" data-testid="link-stats">
+          <Link href="/stats">
             <button className="flex items-center gap-1.5 bg-yellow-50 border border-yellow-200 rounded-full px-3 py-1.5 text-sm font-bold text-yellow-700 hover:bg-yellow-100 transition-colors">
               <Star size={16} className="fill-yellow-400 text-yellow-400" />
-              {progressLoading ? "..." : (progress?.totalStars ?? 0)}
+              {progressLoading ? "…" : (progress?.totalStars ?? 0)}
             </button>
           </Link>
-          <Link href="/stats" data-testid="link-streak">
+          <Link href="/stats">
             <button className="flex items-center gap-1.5 bg-orange-50 border border-orange-200 rounded-full px-3 py-1.5 text-sm font-bold text-orange-700 hover:bg-orange-100 transition-colors">
               <Flame size={16} className="fill-orange-500 text-orange-500" />
-              {progressLoading ? "..." : (progress?.currentStreak ?? 0)}
+              {progressLoading ? "…" : (progress?.currentStreak ?? 0)}
             </button>
           </Link>
         </div>
       </header>
 
       <div className="max-w-2xl mx-auto px-4 pb-10">
-        {/* Hero section */}
+        {/* Hero */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -80,48 +86,35 @@ export default function Home() {
           />
         </motion.div>
 
-        {/* Quick-access tools */}
-        <div className="grid grid-cols-2 gap-3 mb-6">
-          <Link href="/alphabet" data-testid="link-alphabet-ref">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              whileTap={{ scale: 0.97 }}
-              className="bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl p-4 flex items-center gap-3 cursor-pointer shadow-sm"
-            >
-              <div className="bg-white/20 rounded-xl p-2">
-                <List size={22} className="text-white" />
-              </div>
-              <div>
-                <p className="font-extrabold text-white text-sm">Alphabet</p>
-                <p className="text-xs text-white/80">All 28 letters</p>
-              </div>
-            </motion.div>
-          </Link>
-          <Link href="/flashcards" data-testid="link-flashcards">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-              whileTap={{ scale: 0.97 }}
-              className="bg-gradient-to-br from-orange-400 to-rose-500 rounded-2xl p-4 flex items-center gap-3 cursor-pointer shadow-sm"
-            >
-              <div className="bg-white/20 rounded-xl p-2">
-                <CreditCard size={22} className="text-white" />
-              </div>
-              <div>
-                <p className="font-extrabold text-white text-sm">Flashcards</p>
-                <p className="text-xs text-white/80">Flip & study</p>
-              </div>
-            </motion.div>
-          </Link>
+        {/* Learning Tools grid */}
+        <h2 className="text-xl font-extrabold text-foreground mb-3">Learning Tools</h2>
+        <div className="grid grid-cols-3 gap-3 mb-7">
+          {TOOLS.map((t, i) => {
+            const Icon = t.icon;
+            return (
+              <Link key={t.href} href={t.href}>
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`bg-gradient-to-br ${t.gradient} rounded-2xl p-3 flex flex-col items-center gap-2 cursor-pointer shadow-sm`}
+                >
+                  <div className="bg-white/20 rounded-xl p-2">
+                    <Icon size={20} className="text-white" />
+                  </div>
+                  <p className="font-extrabold text-white text-xs text-center leading-tight">{t.label}</p>
+                  <p className="text-white/75 text-xs text-center leading-tight">{t.sub}</p>
+                </motion.div>
+              </Link>
+            );
+          })}
         </div>
 
         {/* Lessons section */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-extrabold text-foreground">Lessons</h2>
-          <Link href="/lessons" data-testid="link-all-lessons">
+          <Link href="/lessons">
             <span className="text-sm text-primary font-bold">See all</span>
           </Link>
         </div>
@@ -133,16 +126,17 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-          >
+          <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {(lessons ?? []).slice(0, 6).map((lesson) => (
               <motion.div key={lesson.id} variants={item}>
-                <Link href={`/lessons/${lesson.id}`} data-testid={`card-lesson-${lesson.id}`}>
-                  <div className={`rounded-2xl border-2 bg-card p-4 flex flex-col gap-2 cursor-pointer transition-all active:scale-95 hover:shadow-md ${lesson.locked ? "opacity-50 pointer-events-none border-dashed" : "border-border hover:border-primary/40"}`}>
+                <Link href={`/lessons/${lesson.id}`}>
+                  <div
+                    className={`rounded-2xl border-2 bg-card p-4 flex flex-col gap-2 cursor-pointer transition-all active:scale-95 hover:shadow-md ${
+                      lesson.locked
+                        ? "opacity-50 pointer-events-none border-dashed"
+                        : "border-border hover:border-primary/40"
+                    }`}
+                  >
                     <div className="flex items-start justify-between">
                       <div>
                         <p className="font-extrabold text-foreground leading-tight">{lesson.title}</p>
@@ -163,27 +157,15 @@ export default function Home() {
           </motion.div>
         )}
 
-        {/* Bottom navigation grid */}
-        <div className="grid grid-cols-2 gap-3 mt-6">
-          <Link href="/lessons" data-testid="link-all-lessons-2">
-            <div className="bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:bg-primary/20 transition-colors">
-              <BookOpen size={24} className="text-primary" />
-              <div>
-                <p className="font-bold text-foreground text-sm">All Lessons</p>
-                <p className="text-xs text-muted-foreground">{totalLessons} total</p>
-              </div>
+        <Link href="/lessons">
+          <div className="mt-4 bg-primary/10 border border-primary/20 rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:bg-primary/20 transition-colors">
+            <BookOpen size={24} className="text-primary" />
+            <div>
+              <p className="font-bold text-foreground text-sm">View All {totalLessons} Lessons</p>
+              <p className="text-xs text-muted-foreground">Alphabet lessons + matching, quiz, listening & tracing</p>
             </div>
-          </Link>
-          <Link href="/stats" data-testid="link-my-progress">
-            <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:bg-yellow-100 transition-colors">
-              <Trophy size={24} className="text-yellow-600" />
-              <div>
-                <p className="font-bold text-foreground text-sm">My Progress</p>
-                <p className="text-xs text-muted-foreground">{progress?.badges.length ?? 0} badges</p>
-              </div>
-            </div>
-          </Link>
-        </div>
+          </div>
+        </Link>
       </div>
     </div>
   );

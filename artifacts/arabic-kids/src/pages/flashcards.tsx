@@ -21,6 +21,19 @@ const ALL_LETTERS = [
   { letter: "ش", name: "Shin", nameAr: "شِين", transliteration: "sh", exampleWord: "Tree", exampleWordAr: "شَجَرَة" },
   { letter: "ص", name: "Sad", nameAr: "صَاد", transliteration: "s*", exampleWord: "Soap", exampleWordAr: "صَابُون" },
   { letter: "ض", name: "Dad", nameAr: "ضَاد", transliteration: "d*", exampleWord: "Frog", exampleWordAr: "ضِفْدَع" },
+  { letter: "ط", name: "Ta (emp.)", nameAr: "طَاء", transliteration: "t*", exampleWord: "Table", exampleWordAr: "طَاوِلَة" },
+  { letter: "ظ", name: "Dha", nameAr: "ظَاء", transliteration: "dh*", exampleWord: "Shadow", exampleWordAr: "ظِل" },
+  { letter: "ع", name: "Ayn", nameAr: "عَيْن", transliteration: "'a", exampleWord: "Eye", exampleWordAr: "عَيْن" },
+  { letter: "غ", name: "Ghayn", nameAr: "غَيْن", transliteration: "gh", exampleWord: "Cloud", exampleWordAr: "غَيْمَة" },
+  { letter: "ف", name: "Fa", nameAr: "فَاء", transliteration: "f", exampleWord: "Mouse", exampleWordAr: "فَأْر" },
+  { letter: "ق", name: "Qaf", nameAr: "قَاف", transliteration: "q", exampleWord: "Moon", exampleWordAr: "قَمَر" },
+  { letter: "ك", name: "Kaf", nameAr: "كَاف", transliteration: "k", exampleWord: "Dog", exampleWordAr: "كَلْب" },
+  { letter: "ل", name: "Lam", nameAr: "لَام", transliteration: "l", exampleWord: "Toy", exampleWordAr: "لُعْبَة" },
+  { letter: "م", name: "Meem", nameAr: "مِيم", transliteration: "m", exampleWord: "Water", exampleWordAr: "مَاء" },
+  { letter: "ن", name: "Noon", nameAr: "نُون", transliteration: "n", exampleWord: "Star", exampleWordAr: "نَجْمَة" },
+  { letter: "ه", name: "Ha (end)", nameAr: "هَاء", transliteration: "h", exampleWord: "Gift", exampleWordAr: "هَدِيَّة" },
+  { letter: "و", name: "Waw", nameAr: "وَاو", transliteration: "w", exampleWord: "Rose", exampleWordAr: "وَرْدَة" },
+  { letter: "ي", name: "Ya", nameAr: "يَاء", transliteration: "y", exampleWord: "Hand", exampleWordAr: "يَد" },
 ];
 
 function shuffle<T>(arr: T[]): T[] {
@@ -84,22 +97,12 @@ export default function Flashcards() {
         </Link>
         <div className="flex-1">
           <h1 className="text-xl font-extrabold">Flashcards</h1>
-          <p className="text-xs text-muted-foreground">{index + 1} of {deck.length}</p>
+          <p className="text-xs text-muted-foreground">{index + 1} of {deck.length} • All 28 letters</p>
         </div>
-        <button
-          onClick={handleShuffle}
-          data-testid="btn-shuffle"
-          className="p-2 rounded-xl hover:bg-muted transition-colors text-muted-foreground"
-          title="Shuffle"
-        >
+        <button onClick={handleShuffle} data-testid="btn-shuffle" className="p-2 rounded-xl hover:bg-muted transition-colors text-muted-foreground" title="Shuffle">
           <Shuffle size={18} />
         </button>
-        <button
-          onClick={handleReset}
-          data-testid="btn-reset"
-          className="p-2 rounded-xl hover:bg-muted transition-colors text-muted-foreground"
-          title="Reset"
-        >
+        <button onClick={handleReset} data-testid="btn-reset" className="p-2 rounded-xl hover:bg-muted transition-colors text-muted-foreground" title="Reset">
           <RotateCcw size={18} />
         </button>
       </header>
@@ -107,13 +110,16 @@ export default function Flashcards() {
       <div className="flex-1 flex flex-col items-center justify-center gap-6 px-4 py-6">
         {/* Progress bar */}
         <div className="w-full max-w-sm h-2 bg-muted rounded-full overflow-hidden">
-          <div
-            className="h-full bg-primary rounded-full transition-all duration-500"
-            style={{ width: `${((index + 1) / deck.length) * 100}%` }}
-          />
+          <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${((index + 1) / deck.length) * 100}%` }} />
         </div>
 
-        {/* Tap to flip hint */}
+        {/* Dot progress */}
+        <div className="flex gap-1 flex-wrap justify-center max-w-sm">
+          {deck.map((_, i) => (
+            <div key={i} className={`w-2 h-2 rounded-full transition-all ${i === index ? "bg-primary scale-125" : i < index ? "bg-primary/40" : "bg-muted-foreground/20"}`} />
+          ))}
+        </div>
+
         <p className="text-xs text-muted-foreground font-semibold">
           {flipped ? "Tap card to see the letter" : "Tap card to reveal"}
         </p>
@@ -121,7 +127,7 @@ export default function Flashcards() {
         {/* Flashcard */}
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key={`${index}-${deck[index].name}`}
+            key={`${index}-${deck[index].letter}`}
             custom={direction}
             initial={{ opacity: 0, x: direction * 80 }}
             animate={{ opacity: 1, x: 0 }}
@@ -135,7 +141,7 @@ export default function Flashcards() {
               whileTap={{ scale: 0.97 }}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" || e.key === " " ? handleFlip() : null}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && handleFlip()}
               className="w-full cursor-pointer"
               style={{ perspective: "1000px" }}
             >
@@ -149,9 +155,7 @@ export default function Flashcards() {
                   style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
                   className="absolute inset-0 bg-gradient-to-br from-primary/15 to-teal-100 border-2 border-primary/30 rounded-3xl flex flex-col items-center justify-center gap-4 shadow-lg"
                 >
-                  <span className="font-arabic text-[7rem] text-primary font-bold leading-none" dir="rtl">
-                    {card.letter}
-                  </span>
+                  <span className="font-arabic text-[7rem] text-primary font-bold leading-none" dir="rtl">{card.letter}</span>
                   <p className="text-muted-foreground font-semibold text-sm">Tap to reveal name</p>
                 </div>
 
@@ -160,22 +164,14 @@ export default function Flashcards() {
                   style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
                   className="absolute inset-0 bg-gradient-to-br from-accent/10 to-orange-50 border-2 border-accent/30 rounded-3xl flex flex-col items-center justify-center gap-4 shadow-lg px-6"
                 >
-                  {/* Illustration */}
                   <div className="bg-white/60 rounded-2xl p-3 w-24 h-24 flex items-center justify-center">
-                    {Illustration ? (
-                      <Illustration size={80} />
-                    ) : (
-                      <span className="font-arabic text-4xl text-accent" dir="rtl">{card.exampleWordAr[0]}</span>
-                    )}
+                    {Illustration ? <Illustration size={80} /> : <span className="font-arabic text-4xl text-accent" dir="rtl">{card.exampleWordAr[0]}</span>}
                   </div>
-
                   <div className="text-center">
                     <p className="text-3xl font-extrabold text-foreground">{card.name}</p>
                     <p className="font-arabic text-xl text-muted-foreground mt-1" dir="rtl">{card.nameAr}</p>
                     <p className="text-base text-muted-foreground mt-0.5">/{card.transliteration}/</p>
                   </div>
-
-                  {/* Example word */}
                   <div className="bg-white/60 rounded-2xl px-5 py-2.5 flex items-center gap-3 w-full">
                     <div className="flex-1 text-right" dir="rtl">
                       <p className="font-arabic text-xl font-bold text-accent">{card.exampleWordAr}</p>
@@ -197,37 +193,18 @@ export default function Flashcards() {
 
         {/* Navigation */}
         <div className="flex items-center gap-4 w-full max-w-sm">
-          <button
-            onClick={handlePrev}
-            disabled={index === 0}
-            data-testid="btn-prev-card"
-            className="flex-1 flex items-center justify-center gap-2 bg-muted text-foreground font-bold px-5 py-3.5 rounded-2xl disabled:opacity-40 hover:bg-muted/80 active:scale-95 transition-all"
-          >
-            <ChevronLeft size={20} />
-            Prev
+          <button onClick={handlePrev} disabled={index === 0} data-testid="btn-prev-card" className="flex-1 flex items-center justify-center gap-2 bg-muted text-foreground font-bold px-5 py-3.5 rounded-2xl disabled:opacity-40 hover:bg-muted/80 active:scale-95 transition-all">
+            <ChevronLeft size={20} /> Prev
           </button>
-          <button
-            onClick={handleNext}
-            disabled={index === deck.length - 1}
-            data-testid="btn-next-card"
-            className="flex-1 flex items-center justify-center gap-2 bg-primary text-white font-bold px-5 py-3.5 rounded-2xl shadow-md disabled:opacity-40 hover:bg-primary/90 active:scale-95 transition-all"
-          >
-            Next
-            <ChevronRight size={20} />
+          <button onClick={handleNext} disabled={index === deck.length - 1} data-testid="btn-next-card" className="flex-1 flex items-center justify-center gap-2 bg-primary text-white font-bold px-5 py-3.5 rounded-2xl shadow-md disabled:opacity-40 hover:bg-primary/90 active:scale-95 transition-all">
+            Next <ChevronRight size={20} />
           </button>
         </div>
 
         {index === deck.length - 1 && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center"
-          >
-            <p className="text-lg font-extrabold text-primary mb-2">You finished the deck!</p>
-            <button
-              onClick={handleShuffle}
-              className="bg-accent text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:bg-accent/90 active:scale-95 transition-all"
-            >
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-center">
+            <p className="text-lg font-extrabold text-primary mb-2">You finished all 28 letters!</p>
+            <button onClick={handleShuffle} className="bg-accent text-white font-bold px-6 py-3 rounded-2xl shadow-md hover:bg-accent/90 active:scale-95 transition-all">
               Shuffle & go again
             </button>
           </motion.div>

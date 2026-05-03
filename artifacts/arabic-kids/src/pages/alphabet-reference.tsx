@@ -31,15 +31,12 @@ const ALL_LETTERS = [
   { letter: "ل", name: "Lam", nameAr: "لَام", transliteration: "l", exampleWord: "Toy", exampleWordAr: "لُعْبَة", forms: { isolated: "ل", initial: "لـ", medial: "ـلـ", final: "ـل" } },
   { letter: "م", name: "Meem", nameAr: "مِيم", transliteration: "m", exampleWord: "Water", exampleWordAr: "مَاء", forms: { isolated: "م", initial: "مـ", medial: "ـمـ", final: "ـم" } },
   { letter: "ن", name: "Noon", nameAr: "نُون", transliteration: "n", exampleWord: "Star", exampleWordAr: "نَجْمَة", forms: { isolated: "ن", initial: "نـ", medial: "ـنـ", final: "ـن" } },
-  { letter: "ه", name: "Ha", nameAr: "هَاء", transliteration: "h", exampleWord: "Gift", exampleWordAr: "هَدِيَّة", forms: { isolated: "ه", initial: "هـ", medial: "ـهـ", final: "ـه" } },
+  { letter: "ه", name: "Ha (end)", nameAr: "هَاء", transliteration: "h", exampleWord: "Gift", exampleWordAr: "هَدِيَّة", forms: { isolated: "ه", initial: "هـ", medial: "ـهـ", final: "ـه" } },
   { letter: "و", name: "Waw", nameAr: "وَاو", transliteration: "w", exampleWord: "Rose", exampleWordAr: "وَرْدَة", forms: { isolated: "و", initial: "و", medial: "ـو", final: "ـو" } },
   { letter: "ي", name: "Ya", nameAr: "يَاء", transliteration: "y", exampleWord: "Hand", exampleWordAr: "يَد", forms: { isolated: "ي", initial: "يـ", medial: "ـيـ", final: "ـي" } },
 ];
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.04 } },
-};
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.03 } } };
 const item = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
@@ -61,14 +58,14 @@ export default function AlphabetReference() {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-20 bg-background/90 backdrop-blur border-b border-border px-4 py-3 flex items-center gap-3">
-        <Link href="/" data-testid="link-back-home">
+        <Link href="/">
           <button className="p-2 rounded-xl hover:bg-muted transition-colors">
             <ArrowLeft size={20} />
           </button>
         </Link>
         <div>
           <h1 className="text-xl font-extrabold leading-tight">Arabic Alphabet</h1>
-          <p className="text-xs text-muted-foreground">All 28 letters</p>
+          <p className="text-xs text-muted-foreground">All 28 letters • tap any to expand</p>
         </div>
       </header>
 
@@ -81,12 +78,11 @@ export default function AlphabetReference() {
             placeholder="Search letters..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            data-testid="input-search"
             className="w-full pl-9 pr-4 py-2.5 rounded-2xl border border-border bg-card text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/30"
           />
         </div>
 
-        {/* Detail panel when a letter is selected */}
+        {/* Detail panel */}
         {selected && (
           <motion.div
             initial={{ opacity: 0, y: -12 }}
@@ -94,25 +90,19 @@ export default function AlphabetReference() {
             className="bg-gradient-to-br from-primary/10 to-teal-50 border-2 border-primary/20 rounded-3xl p-5"
           >
             <div className="flex items-start gap-4">
-              {/* Letter */}
               <div className="flex flex-col items-center gap-1">
                 <span className="font-arabic text-7xl text-primary font-bold" dir="rtl">{selected.letter}</span>
                 <button
                   onClick={() => speakArabic(selected.nameAr)}
-                  data-testid="btn-speak-selected"
                   className="flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all"
                 >
                   <Volume2 size={13} /> Hear
                 </button>
               </div>
-
-              {/* Info */}
               <div className="flex-1">
                 <p className="text-xl font-extrabold text-foreground">{selected.name}</p>
                 <p className="font-arabic text-sm text-muted-foreground" dir="rtl">{selected.nameAr}</p>
                 <p className="text-sm text-muted-foreground mt-0.5">/{selected.transliteration}/</p>
-
-                {/* Forms */}
                 <div className="grid grid-cols-4 gap-1.5 mt-3">
                   {[
                     { label: "Iso.", value: selected.forms.isolated },
@@ -127,8 +117,6 @@ export default function AlphabetReference() {
                   ))}
                 </div>
               </div>
-
-              {/* Illustration */}
               <div className="shrink-0 bg-white/60 rounded-2xl p-2 w-20 h-20 flex items-center justify-center">
                 {Illustration ? (
                   <Illustration size={68} />
@@ -137,39 +125,27 @@ export default function AlphabetReference() {
                 )}
               </div>
             </div>
-
-            {/* Example word */}
             <div className="mt-3 bg-white/60 rounded-2xl px-4 py-2 flex items-center justify-between">
               <span className="text-sm font-semibold text-foreground">{selected.exampleWord}</span>
               <span className="font-arabic text-xl text-accent font-bold" dir="rtl">{selected.exampleWordAr}</span>
             </div>
-
-            <button
-              onClick={() => setSelected(null)}
-              className="mt-3 text-xs text-muted-foreground font-semibold w-full text-center hover:text-foreground transition-colors"
-            >
-              Close
+            <button onClick={() => setSelected(null)} className="mt-3 text-xs text-muted-foreground font-semibold w-full text-center hover:text-foreground transition-colors">
+              Close ✕
             </button>
           </motion.div>
         )}
 
         {/* Letter grid */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-4 sm:grid-cols-5 gap-3"
-        >
+        <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-4 sm:grid-cols-5 gap-3">
           {filtered.map((l) => {
             const Illus = WORD_ILLUSTRATIONS[l.exampleWord];
             return (
               <motion.button
                 key={l.letter}
                 variants={item}
-                onClick={() => setSelected(selected?.name === l.name ? null : l)}
-                data-testid={`letter-card-${l.name}`}
+                onClick={() => setSelected(selected?.letter === l.letter ? null : l)}
                 whileTap={{ scale: 0.93 }}
-                className={`flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 cursor-pointer transition-all ${selected?.name === l.name ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"}`}
+                className={`flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 cursor-pointer transition-all ${selected?.letter === l.letter ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"}`}
               >
                 <span className="font-arabic text-3xl text-primary font-bold" dir="rtl">{l.letter}</span>
                 {Illus && (
@@ -185,9 +161,7 @@ export default function AlphabetReference() {
         </motion.div>
 
         {filtered.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground font-semibold">
-            No letters match your search
-          </div>
+          <div className="text-center py-12 text-muted-foreground font-semibold">No letters match your search</div>
         )}
       </div>
     </div>
