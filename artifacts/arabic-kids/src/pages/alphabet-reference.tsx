@@ -96,15 +96,9 @@ export default function AlphabetReference() {
                 </div>
                 <button
                   onClick={() => speakArabic(selected.nameAr)}
-                  className="flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all"
+                  className="flex items-center justify-center bg-primary text-white p-2 rounded-xl hover:bg-primary/90 active:scale-95 transition-all"
                 >
-                  <Volume2 size={13} /> Letter
-                </button>
-                <button
-                  onClick={() => speakArabic(selected.exampleWordAr)}
-                  className="flex items-center gap-1.5 bg-teal-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-teal-600 active:scale-95 transition-all"
-                >
-                  <Volume2 size={13} /> Word
+                  <Volume2 size={16} />
                 </button>
               </div>
               <div className="flex-1">
