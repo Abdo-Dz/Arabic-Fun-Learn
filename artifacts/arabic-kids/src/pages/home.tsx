@@ -8,6 +8,7 @@ import {
   Box, PawPrint, Heart, UtensilsCrossed, Users, PenLine,
   SmilePlus, Shirt, Cloud, School, Volume2,
   Car, Dumbbell, Ear, SpellCheck,
+  Home as HomeIcon, Briefcase, Trees, BookCheck, Timer,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -101,6 +102,9 @@ const TOOL_SECTIONS = [
       { href: "/classroom", label: "Classroom", sub: "School words", icon: School, gradient: "from-emerald-500 to-teal-500" },
       { href: "/transport", label: "Transport", sub: "16 vehicles", icon: Car, gradient: "from-green-500 to-teal-600" },
       { href: "/sports", label: "Sports", sub: "15 sports", icon: Dumbbell, gradient: "from-blue-600 to-indigo-600" },
+      { href: "/house", label: "Home", sub: "Rooms & furniture", icon: HomeIcon, gradient: "from-amber-500 to-orange-500" },
+      { href: "/professions", label: "Professions", sub: "16 jobs", icon: Briefcase, gradient: "from-slate-500 to-slate-700" },
+      { href: "/nature", label: "Nature", sub: "Mountains, seas…", icon: Trees, gradient: "from-cyan-500 to-teal-500" },
     ],
   },
   {
@@ -118,9 +122,11 @@ const TOOL_SECTIONS = [
     color: "text-yellow-600",
     tools: [
       { href: "/quiz", label: "Quiz", sub: "10-question test", icon: Zap, gradient: "from-yellow-400 to-amber-500" },
+      { href: "/speed-quiz", label: "Speed Quiz", sub: "5 sec per question!", icon: Timer, gradient: "from-rose-500 to-orange-500" },
       { href: "/memory", label: "Memory Game", sub: "Match pairs", icon: Layers, gradient: "from-purple-400 to-violet-500" },
       { href: "/listen-game", label: "Listening", sub: "Hear it, find it!", icon: Ear, gradient: "from-violet-500 to-purple-600" },
       { href: "/spelling-game", label: "Spelling Bee", sub: "Pick the Arabic", icon: SpellCheck, gradient: "from-amber-500 to-orange-600" },
+      { href: "/quick-reference", label: "Cheat Sheet", sub: "All-in-one guide", icon: BookCheck, gradient: "from-teal-500 to-cyan-500" },
       { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-orange-400 to-rose-500" },
     ],
   },

@@ -40,6 +40,11 @@ import Transport from "@/pages/transport";
 import Sports from "@/pages/sports";
 import ListenGame from "@/pages/listen-game";
 import SpellingGame from "@/pages/spelling-game";
+import House from "@/pages/house";
+import Professions from "@/pages/professions";
+import Nature from "@/pages/nature";
+import SpeedQuiz from "@/pages/speed-quiz";
+import QuickReference from "@/pages/quick-reference";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -121,6 +126,11 @@ function Layout() {
             <Route path="/sports">{() => <AnimatedRoute component={Sports} />}</Route>
             <Route path="/listen-game">{() => <AnimatedRoute component={ListenGame} />}</Route>
             <Route path="/spelling-game">{() => <AnimatedRoute component={SpellingGame} />}</Route>
+            <Route path="/house">{() => <AnimatedRoute component={House} />}</Route>
+            <Route path="/professions">{() => <AnimatedRoute component={Professions} />}</Route>
+            <Route path="/nature">{() => <AnimatedRoute component={Nature} />}</Route>
+            <Route path="/speed-quiz">{() => <AnimatedRoute component={SpeedQuiz} />}</Route>
+            <Route path="/quick-reference">{() => <AnimatedRoute component={QuickReference} />}</Route>
             <Route>{() => <AnimatedRoute component={NotFound} />}</Route>
           </Switch>
         </AnimatePresence>
