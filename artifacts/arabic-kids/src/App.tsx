@@ -11,6 +11,8 @@ import Flashcards from "@/pages/flashcards";
 import Numbers from "@/pages/numbers";
 import Colors from "@/pages/colors";
 import Phrases from "@/pages/phrases";
+import Words from "@/pages/words";
+import Days from "@/pages/days";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -33,6 +35,8 @@ function Router() {
       <Route path="/numbers" component={Numbers} />
       <Route path="/colors" component={Colors} />
       <Route path="/phrases" component={Phrases} />
+      <Route path="/words" component={Words} />
+      <Route path="/days" component={Days} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -90,11 +90,13 @@ export default function AlphabetReference() {
             className="bg-gradient-to-br from-primary/10 to-teal-50 border-2 border-primary/20 rounded-3xl p-5"
           >
             <div className="flex items-start gap-4">
-              <div className="flex flex-col items-center gap-1">
-                <span className="font-arabic text-7xl text-primary font-bold" dir="rtl">{selected.letter}</span>
+              <div className="flex flex-col items-center gap-0">
+                <div className="h-24 flex items-center justify-center">
+                  <span className="font-arabic text-7xl text-primary font-bold" dir="rtl">{selected.letter}</span>
+                </div>
                 <button
                   onClick={() => speakArabic(selected.nameAr)}
-                  className="flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all"
+                  className="flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-primary/90 active:scale-95 transition-all mt-2"
                 >
                   <Volume2 size={13} /> Hear
                 </button>
@@ -145,15 +147,17 @@ export default function AlphabetReference() {
                 variants={item}
                 onClick={() => setSelected(selected?.letter === l.letter ? null : l)}
                 whileTap={{ scale: 0.93 }}
-                className={`flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 cursor-pointer transition-all ${selected?.letter === l.letter ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"}`}
+                className={`flex flex-col items-center gap-1 p-3 rounded-2xl border-2 cursor-pointer transition-all ${selected?.letter === l.letter ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"}`}
               >
-                <span className="font-arabic text-3xl text-primary font-bold" dir="rtl">{l.letter}</span>
+                <div className="h-10 flex items-center justify-center">
+                  <span className="font-arabic text-3xl text-primary font-bold" dir="rtl">{l.letter}</span>
+                </div>
                 {Illus && (
-                  <div className="w-8 h-8 flex items-center justify-center">
+                  <div className="w-8 h-8 flex items-center justify-center mt-1">
                     <Illus size={28} />
                   </div>
                 )}
-                <span className="text-xs font-bold text-foreground leading-tight text-center">{l.name}</span>
+                <span className="text-xs font-bold text-foreground leading-tight text-center mt-1">{l.name}</span>
                 <span className="text-xs text-muted-foreground">/{l.transliteration}/</span>
               </motion.button>
             );
