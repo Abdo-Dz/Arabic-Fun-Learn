@@ -6,6 +6,7 @@ import {
   BookMarked, Hash, Palette, Shapes, Box, PawPrint, ArrowLeftRight,
   MessageCircle, CalendarDays, Zap, Trophy, BookOpen, Heart, UtensilsCrossed,
   Gamepad2, Users, PenLine, SmilePlus, Shirt, Cloud, School,
+  Car, Dumbbell, Ear, SpellCheck,
 } from "lucide-react";
 
 const SECTIONS = [
@@ -64,6 +65,8 @@ const SECTIONS = [
       { href: "/clothes", label: "Clothes", sub: "18 clothing items", icon: Shirt, gradient: "from-blue-500 to-indigo-500" },
       { href: "/weather", label: "Weather", sub: "12 types + seasons", icon: Cloud, gradient: "from-sky-400 to-cyan-500" },
       { href: "/classroom", label: "Classroom", sub: "20 school words", icon: School, gradient: "from-emerald-500 to-teal-500" },
+      { href: "/transport", label: "Transport", sub: "16 vehicles (land/air/sea)", icon: Car, gradient: "from-green-500 to-teal-600" },
+      { href: "/sports", label: "Sports", sub: "15 sports & activities", icon: Dumbbell, gradient: "from-blue-600 to-indigo-600" },
     ],
   },
   {
@@ -98,6 +101,8 @@ const SECTIONS = [
     tools: [
       { href: "/quiz", label: "Quiz", sub: "10-question challenge", icon: Zap, gradient: "from-yellow-400 to-amber-500" },
       { href: "/memory", label: "Memory Game", sub: "Match Arabic & English", icon: Gamepad2, gradient: "from-purple-400 to-violet-500" },
+      { href: "/listen-game", label: "Listening Game", sub: "Hear it, find it!", icon: Ear, gradient: "from-violet-500 to-purple-600" },
+      { href: "/spelling-game", label: "Spelling Bee", sub: "Pick the Arabic spelling", icon: SpellCheck, gradient: "from-amber-500 to-orange-600" },
       { href: "/stats", label: "My Progress", sub: "Stars & streaks", icon: Trophy, gradient: "from-orange-400 to-rose-500" },
     ],
   },

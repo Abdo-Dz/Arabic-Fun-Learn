@@ -7,6 +7,7 @@ import {
   ArrowLeftRight, AlignLeft, Layers, Zap, Mic2, Waves, Link2,
   Box, PawPrint, Heart, UtensilsCrossed, Users, PenLine,
   SmilePlus, Shirt, Cloud, School, Volume2,
+  Car, Dumbbell, Ear, SpellCheck,
 } from "lucide-react";
 import { useGetProgress, useGetLessons } from "@workspace/api-client-react";
 import { StarRating } from "@/components/StarRating";
@@ -98,6 +99,8 @@ const TOOL_SECTIONS = [
       { href: "/clothes", label: "Clothes", sub: "18 clothing items", icon: Shirt, gradient: "from-blue-500 to-indigo-500" },
       { href: "/weather", label: "Weather", sub: "Sun, rain, snow…", icon: Cloud, gradient: "from-sky-400 to-cyan-500" },
       { href: "/classroom", label: "Classroom", sub: "School words", icon: School, gradient: "from-emerald-500 to-teal-500" },
+      { href: "/transport", label: "Transport", sub: "16 vehicles", icon: Car, gradient: "from-green-500 to-teal-600" },
+      { href: "/sports", label: "Sports", sub: "15 sports", icon: Dumbbell, gradient: "from-blue-600 to-indigo-600" },
     ],
   },
   {
@@ -116,6 +119,8 @@ const TOOL_SECTIONS = [
     tools: [
       { href: "/quiz", label: "Quiz", sub: "10-question test", icon: Zap, gradient: "from-yellow-400 to-amber-500" },
       { href: "/memory", label: "Memory Game", sub: "Match pairs", icon: Layers, gradient: "from-purple-400 to-violet-500" },
+      { href: "/listen-game", label: "Listening", sub: "Hear it, find it!", icon: Ear, gradient: "from-violet-500 to-purple-600" },
+      { href: "/spelling-game", label: "Spelling Bee", sub: "Pick the Arabic", icon: SpellCheck, gradient: "from-amber-500 to-orange-600" },
       { href: "/stats", label: "My Progress", sub: "Stars & badges", icon: Trophy, gradient: "from-orange-400 to-rose-500" },
     ],
   },
