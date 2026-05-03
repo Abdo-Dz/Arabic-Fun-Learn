@@ -1,76 +1,65 @@
 /* ---------------------------------------------------------------
    Arabic for Kids — TTS utility
    Priority order:
-   1. Puter.js (free, OpenAI-quality, no API key required)
-   2. Web Speech API (browser built-in, quality varies by OS)
+   1. Google Translate TTS  (free, no key, native Google Arabic quality)
+   2. Web Speech API        (browser built-in, quality varies by OS/browser)
 --------------------------------------------------------------- */
 
-// Puter global injected via <script> in index.html
-declare global {
-  interface Window {
-    puter?: {
-      ai: {
-        txt2speech: (
-          text: string,
-          options?: { voice?: string }
-        ) => Promise<HTMLAudioElement>;
-      };
-    };
+// Audio element currently playing — stopped before each new utterance
+let activeAudio: HTMLAudioElement | null = null;
+
+// Cache: text → pre-built Audio element (avoids re-fetching the same word)
+const audioCache = new Map<string, HTMLAudioElement>();
+
+/** Build the Google Translate TTS URL for a given text + language code. */
+function gttsUrl(text: string, lang: string, speed = 0.9): string {
+  const params = new URLSearchParams({
+    ie: "UTF-8",
+    q: text,
+    tl: lang,
+    client: "gtx",
+    ttsspeed: String(speed),
+  });
+  return `https://translate.googleapis.com/translate_tts?${params}`;
+}
+
+/** Stop and reset whatever is currently playing. */
+function stopCurrent(): void {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
   }
 }
 
-// Cache so repeated words play instantly (no second API round-trip)
-const audioCache = new Map<string, HTMLAudioElement>();
-
-// Track whether Puter is confirmed available (null = not yet tested)
-let puterOk: boolean | null = null;
-
-// The audio element currently playing (so we can stop it on overlap)
-let activeAudio: HTMLAudioElement | null = null;
-
-async function tryPuter(text: string): Promise<boolean> {
-  if (puterOk === false) return false;
-
+/** Play via Google Translate TTS; returns true on success. */
+async function playGTTS(text: string, lang: string, speed: number): Promise<boolean> {
   try {
-    if (!window.puter?.ai?.txt2speech) {
-      puterOk = false;
-      return false;
-    }
-    puterOk = true;
-
-    // Stop any currently playing Puter audio
-    if (activeAudio && !activeAudio.paused) {
-      activeAudio.pause();
-      activeAudio.currentTime = 0;
-    }
-
     let audio = audioCache.get(text);
     if (!audio) {
-      // Fetch from Puter / OpenAI TTS — uses "alloy" voice by default
-      audio = await window.puter.ai.txt2speech(text);
+      audio = new Audio(gttsUrl(text, lang, speed));
+      // Pre-load so repeated taps are instant
+      audio.preload = "auto";
       audioCache.set(text, audio);
-    } else {
-      // Reset cached audio to start
-      audio.currentTime = 0;
     }
 
+    stopCurrent();
+    audio.currentTime = 0;
     activeAudio = audio;
     await audio.play();
     return true;
-  } catch (err) {
-    console.warn("[TTS] Puter failed, falling back to Web Speech API:", err);
-    puterOk = false;
+  } catch {
     return false;
   }
 }
 
+/** Speak via the browser's built-in Web Speech API (fallback). */
 function webSpeech(text: string, lang: string, rate: number): void {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utt = new SpeechSynthesisUtterance(text);
   utt.lang = lang;
   utt.rate = rate;
-  // Prefer a matching system voice if available
   const voices = window.speechSynthesis.getVoices();
   const match = voices.find((v) => v.lang.startsWith(lang.slice(0, 2)));
   if (match) utt.voice = match;
@@ -79,17 +68,19 @@ function webSpeech(text: string, lang: string, rate: number): void {
 
 /**
  * Speak Arabic text.
- * Tries Puter (OpenAI-quality) first, falls back to Web Speech API.
- * Safe to call without await — runs asynchronously in the background.
+ * Uses Google Translate TTS first (high quality), falls back to
+ * the browser's Web Speech API if the network request fails.
+ * Safe to call without await.
  */
 export function speakArabic(text: string): void {
-  tryPuter(text).then((used) => {
-    if (!used) webSpeech(text, "ar-SA", 0.8);
+  playGTTS(text, "ar", 0.87).then((ok) => {
+    if (!ok) webSpeech(text, "ar-SA", 0.8);
   });
 }
 
 /**
- * Speak English text via Web Speech API.
+ * Speak English text — always uses Web Speech API
+ * (no need for the network round-trip for English).
  */
 export function speakEnglish(text: string): void {
   if (!("speechSynthesis" in window)) return;
@@ -102,20 +93,20 @@ export function speakEnglish(text: string): void {
 
 /**
  * Pre-warm the audio cache for a list of Arabic strings.
- * Call this in the background when a page mounts to make
- * subsequent taps feel instant.
+ * Call this in the background when a page mounts so subsequent
+ * taps feel instant. Silently skips on any network error.
  */
 export async function prewarmArabic(words: string[]): Promise<void> {
-  if (!window.puter?.ai?.txt2speech) return;
   for (const word of words) {
-    if (!audioCache.has(word)) {
-      try {
-        const audio = await window.puter.ai.txt2speech(word);
-        audioCache.set(word, audio);
-      } catch {
-        // Silently skip — prewarm is best-effort only
-        break;
-      }
+    if (audioCache.has(word)) continue;
+    try {
+      const audio = new Audio(gttsUrl(word, "ar", 0.87));
+      audio.preload = "auto";
+      audioCache.set(word, audio);
+      // Small gap between requests to avoid rate-limiting
+      await new Promise((r) => setTimeout(r, 80));
+    } catch {
+      break; // Stop pre-warming silently if network fails
     }
   }
 }
